@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "ai_capex_bubble_en",
+    "name": "The $300B AI CapEx Reckoning: Supercycle or Bust?",
+    "subtitle": "Hyperscaler GPU spending races against enterprise ROI, grid limits, and open-weight commoditization",
+    "eraLabel": "2026 · Tech & Macro Counterfactual",
+    "startYear": 2026,
+    "startMonth": 1,
+    "startDay": 15,
+    "stageType": "metro",
+    "themeAccent": "#38bdf8",
+    "surfaceLabel": "Compute Buildout & Enterprise Demand",
+    "shadowLabel": "ROI Gap & Margin Compression",
+    "introRevealLines": [
+      "Big Tech hyperscalers have committed over $300B in annual AI datacenter and GPU CapEx, betting on an unprecedented productivity supercycle.",
+      "Meanwhile, Wall Street analysts track a widening CapEx-to-revenue gap as open-weight models drive inference prices down by an order of magnitude.",
+      "Will enterprise AI revenue catch up in time, or will one hyperscaler guidance cut trigger a 2000-style infrastructure unwind?"
+    ],
+    "hookHeadline": "Can $300B/year in AI datacenter CapEx earn its ROI before Wall Street pulls the plug?",
+    "quickFacts": [
+      {
+        "tag": "$300B+ CapEx",
+        "title": "Unprecedented GPU Arms Race",
+        "detail": "Hyperscalers double down on multi-GW clusters to avoid falling behind"
+      },
+      {
+        "tag": "The ROI Gap",
+        "title": "Revenue Lags Hardware Burn",
+        "detail": "CFOs scrutinize enterprise seat upgrades as inference prices collapse",
+        "highlight": true
+      },
+      {
+        "tag": "Power & Open Weights",
+        "title": "Two Wildcards Collide",
+        "detail": "Grid bottlenecks cap supply while open models compress API margins"
+      }
+    ],
+    "narratorStyle": "Analytical tech-finance briefing focused on CapEx depreciation, GPU utilization, inference economics, and grid capacity",
+    "seed": 20260115
+  },
+  "visual": {
+    "terrainPreset": "strategic_grid",
+    "surfaceSwarm": "traffic",
+    "shadowSwarm": "probes",
+    "clashFx": "orbital_strike",
+    "corruptFx": "window_corrupt",
+    "shadowHeatColor": "#f43f5e"
+  },
+  "balance": {
+    "leftLabel": "Productivity Supercycle & Adoption",
+    "rightLabel": "CapEx Unwind & Margin Collapse",
+    "leftColor": "#22c55e",
+    "rightColor": "#f43f5e",
+    "ratioExpr": "clamp((capex_bust * 0.45 + margin_collapse * 0.35) - (supercycle * 0.45 + soft_digestion * 0.2), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "hyperscalers",
+      "name": "Hyperscalers & Frontier Labs",
+      "shortName": "Hyperscalers",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "Cloud giants and frontier model labs treating GPU scale as an existential race; under intense pressure to prove AI cloud monetization.",
+      "initialPower": 56,
+      "aggressiveness": 0.68
+    },
+    {
+      "id": "enterprise_buyers",
+      "name": "Enterprise CIOs & Software Buyers",
+      "shortName": "Enterprises",
+      "color": "#22c55e",
+      "isHidden": false,
+      "description": "Fortune 500 IT leaders deciding whether agentic workflows justify 30% software budget expansion or stay stuck in pilot purgatory.",
+      "initialPower": 48,
+      "aggressiveness": 0.44
+    },
+    {
+      "id": "wall_street_skeptics",
+      "name": "Wall Street ROI Skeptics & Shorts",
+      "shortName": "ROI Skeptics",
+      "color": "#f43f5e",
+      "isHidden": true,
+      "description": "Institutional investors tracking GPU depreciation schedules, free cash flow compression, and fiber-boom historical parallels.",
+      "initialPower": 54,
+      "aggressiveness": 0.78
+    },
+    {
+      "id": "open_weight_rebels",
+      "name": "Open-Weight & Efficiency Disruptors",
+      "shortName": "Open-Weight",
+      "color": "#f59e0b",
+      "isHidden": true,
+      "description": "Open-source researchers and lean labs slashing training and inference costs 10x, commoditizing closed API moats.",
+      "initialPower": 52,
+      "aggressiveness": 0.72
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cloud_hq",
+      "name": "Hyperscaler CapEx HQ",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.24,
+      "y": 0.34,
+      "populationK": 420,
+      "initialFactionId": "hyperscalers",
+      "initialOrder": 68,
+      "initialShadow": 44,
+      "initialPanic": 36
+    },
+    {
+      "id": "gpu_supply",
+      "name": "Fab & GPU Supply Chain",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.18,
+      "y": 0.68,
+      "populationK": 360,
+      "initialFactionId": "hyperscalers",
+      "initialOrder": 64,
+      "initialShadow": 46,
+      "initialPanic": 34
+    },
+    {
+      "id": "power_grid",
+      "name": "Datacenter Power Grid",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.44,
+      "y": 0.78,
+      "populationK": 290,
+      "initialFactionId": "hyperscalers",
+      "initialOrder": 56,
+      "initialShadow": 54,
+      "initialPanic": 42
+    },
+    {
+      "id": "enterprise_it",
+      "name": "Enterprise AI Budgets",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.48,
+      "y": 0.46,
+      "populationK": 580,
+      "initialFactionId": "enterprise_buyers",
+      "initialOrder": 60,
+      "initialShadow": 48,
+      "initialPanic": 40
+    },
+    {
+      "id": "wall_street",
+      "name": "Wall Street Earnings Desk",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.76,
+      "y": 0.32,
+      "populationK": 640,
+      "initialFactionId": "wall_street_skeptics",
+      "initialOrder": 52,
+      "initialShadow": 60,
+      "initialPanic": 52
+    },
+    {
+      "id": "oss_hub",
+      "name": "Open-Weight Frontier Hub",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.74,
+      "y": 0.72,
+      "populationK": 310,
+      "initialFactionId": "open_weight_rebels",
+      "initialOrder": 58,
+      "initialShadow": 58,
+      "initialPanic": 38
+    },
+    {
+      "id": "vc_startups",
+      "name": "AI Startup & VC Ecosystem",
+      "kind": "residential",
+      "landmark": "housing",
+      "x": 0.48,
+      "y": 0.18,
+      "populationK": 450,
+      "initialFactionId": "enterprise_buyers",
+      "initialOrder": 54,
+      "initialShadow": 56,
+      "initialPanic": 48
+    }
+  ],
+  "edges": [
+    { "from": "cloud_hq", "to": "gpu_supply", "kind": "highway" },
+    { "from": "cloud_hq", "to": "enterprise_it", "kind": "comms" },
+    { "from": "cloud_hq", "to": "vc_startups", "kind": "comms" },
+    { "from": "gpu_supply", "to": "power_grid", "kind": "sea" },
+    { "from": "power_grid", "to": "enterprise_it", "kind": "transit" },
+    { "from": "enterprise_it", "to": "wall_street", "kind": "comms" },
+    { "from": "enterprise_it", "to": "oss_hub", "kind": "comms" },
+    { "from": "wall_street", "to": "vc_startups", "kind": "transit" },
+    { "from": "wall_street", "to": "oss_hub", "kind": "comms" },
+    { "from": "power_grid", "to": "oss_hub", "kind": "highway" }
+  ],
+  "relics": [
+    {
+      "id": "capex_guidance",
+      "name": "$300B Hyperscaler CapEx Guidance",
+      "shortCode": "CAPEX",
+      "color": "#38bdf8",
+      "description": "Quarterly capital expenditure guidance from the top 4 cloud providers; one major cut triggers sector-wide repricing.",
+      "initialFactionId": "hyperscalers",
+      "initialHolderName": "Cloud CFO Coalition",
+      "initialNodeId": "cloud_hq",
+      "powerBonus": 20,
+      "sideEffectMeterId": "supercycle",
+      "sideEffectPerWeek": 0.7
+    },
+    {
+      "id": "enterprise_roi",
+      "name": "Verified Enterprise AI Revenue",
+      "shortCode": "ROI",
+      "color": "#22c55e",
+      "description": "Recurring production AI revenue across coding, support, and workflow automation that justifies hardware depreciation.",
+      "initialFactionId": "enterprise_buyers",
+      "initialHolderName": "Fortune 500 CIOs",
+      "initialNodeId": "enterprise_it",
+      "powerBonus": 18,
+      "sideEffectMeterId": "soft_digestion",
+      "sideEffectPerWeek": 0.6
+    },
+    {
+      "id": "oss_breakthrough",
+      "name": "10x Efficiency Open-Weight Weights",
+      "shortCode": "OSS",
+      "color": "#f59e0b",
+      "description": "Permissively licensed frontier-grade weights that run on commodity hardware and squeeze closed API margins.",
+      "initialFactionId": "open_weight_rebels",
+      "initialHolderName": "Open Labs",
+      "initialNodeId": "oss_hub",
+      "powerBonus": 19,
+      "sideEffectMeterId": "margin_collapse",
+      "sideEffectPerWeek": 0.8
+    }
+  ],
+  "meters": [
+    {
+      "id": "supercycle",
+      "name": "AI Productivity Supercycle",
+      "icon": "rocket",
+      "description": "Enterprise AI deployments scale into real recurring revenue faster than hardware depreciation.",
+      "color": "#22c55e",
+      "initial": 26,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(supercycle + (power_hyperscalers * 0.048) + (power_enterprise_buyers * 0.056) - (power_wall_street_skeptics * 0.032), 0, 100)"
+    },
+    {
+      "id": "capex_bust",
+      "name": "Dot-Com CapEx Bust Risk",
+      "icon": "flame",
+      "description": "Free cash flow compression forces simultaneous datacenter order cancellations and valuation drawdown.",
+      "color": "#f43f5e",
+      "initial": 28,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(capex_bust + (power_wall_street_skeptics * 0.058) + (avg_panic * 0.034) - (power_enterprise_buyers * 0.035), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "margin_collapse",
+      "name": "Open-Weight Margin Compression",
+      "icon": "zap",
+      "description": "Efficiency breakthroughs commoditize frontier tokens, shifting value from closed labs to application layers.",
+      "color": "#f59e0b",
+      "initial": 27,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(margin_collapse + (power_open_weight_rebels * 0.062) + (avg_shadow * 0.028) - (power_hyperscalers * 0.028), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "soft_digestion",
+      "name": "Orderly CapEx Digestion",
+      "icon": "shield",
+      "description": "Hyperscalers pace buildouts gradually while enterprise adoption steadily catches up without a crash.",
+      "color": "#38bdf8",
+      "initial": 24,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(soft_digestion + (avg_order * 0.046) + (power_enterprise_buyers * 0.036) - (avg_panic * 0.025), 0, 100)"
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "oss_10x_efficiency",
+      "title": "Open-Weight Model Cuts Training Cost 10x",
+      "tag": "Efficiency Shock",
+      "description": "An open-weight frontier release matches proprietary reasoning at one-tenth the GPU compute cost.",
+      "butterflyPreview": "Margin Compression +24%, CapEx Bust Risk +12%, Open-Weight Power +14.",
+      "effects": {
+        "meterDelta": { "margin_collapse": 24, "capex_bust": 12, "supercycle": -8 },
+        "stockDelta": { "api_margin_pct": -14 },
+        "factionPowerDelta": { "open_weight_rebels": 14, "hyperscalers": -8 },
+        "targetNodeId": "oss_hub"
+      }
+    },
+    {
+      "id": "hyperscaler_capex_cut",
+      "title": "Top Hyperscaler Cuts 2026 CapEx Guidance -25%",
+      "tag": "Guidance Shock",
+      "description": "A leading cloud CFO cites GPU overcapacity and pauses new cluster orders on an earnings call.",
+      "butterflyPreview": "CapEx Bust Risk +26%, Supercycle -16%, ROI Skeptics Power +15.",
+      "effects": {
+        "meterDelta": { "capex_bust": 26, "supercycle": -16, "soft_digestion": -6 },
+        "stockDelta": { "annual_capex_b": -55 },
+        "factionPowerDelta": { "wall_street_skeptics": 15, "hyperscalers": -12 },
+        "targetNodeId": "wall_street"
+      }
+    },
+    {
+      "id": "enterprise_agent_boom",
+      "title": "Enterprise Agentic ROI Doubles YoY",
+      "tag": "Demand Surge",
+      "description": "Audited Fortune 500 deployments show verified 3x ROI in software engineering and ops, unlocking fresh IT budgets.",
+      "butterflyPreview": "Supercycle +24%, CapEx Bust Risk -16%, Enterprise Power +14.",
+      "effects": {
+        "meterDelta": { "supercycle": 24, "capex_bust": -16, "soft_digestion": 8 },
+        "stockDelta": { "enterprise_rev_b": 42 },
+        "factionPowerDelta": { "enterprise_buyers": 14, "wall_street_skeptics": -10 },
+        "targetNodeId": "enterprise_it"
+      }
+    },
+    {
+      "id": "grid_bottleneck",
+      "title": "Transformer Shortage Delays 40% of New Clusters",
+      "tag": "Physical Limit",
+      "description": "Utility interconnection queues stretch past 4 years, forcing hyperscalers to pace hardware purchases.",
+      "butterflyPreview": "Orderly Digestion +18%, Supercycle -8%, Grid Power -4 GW.",
+      "effects": {
+        "meterDelta": { "soft_digestion": 18, "supercycle": -8, "capex_bust": 6 },
+        "stockDelta": { "grid_capacity_gw": -4 },
+        "factionPowerDelta": { "hyperscalers": -6 },
+        "targetNodeId": "power_grid"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "capex_earnings_alarm",
+      "conditionExpr": "capex_bust >= 62",
+      "headline": "Wall Street earnings calls press hyperscalers on $300B AI depreciation hit to operating margins.",
+      "once": true
+    },
+    {
+      "id": "oss_price_war",
+      "conditionExpr": "margin_collapse >= 62",
+      "headline": "Token inference prices fall another 70% after new open-weight weights run locally on enterprise clusters.",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "ai_supercycle",
+      "title": "Verified Productivity Supercycle",
+      "tone": "utopia",
+      "badge": "Supercycle",
+      "conditionExpr": "supercycle >= 100",
+      "epilogue": "Enterprise AI deployments cross the ROI inflection point; recurring inference and workflow revenues absorb the $300B hardware wave."
+    },
+    {
+      "id": "capex_bust_unwind",
+      "title": "2000-Style Infrastructure CapEx Unwind",
+      "tone": "cataclysm",
+      "badge": "CapEx Bust",
+      "conditionExpr": "capex_bust >= 100",
+      "epilogue": "Widening ROI gaps force synchronized hyperscaler CapEx cuts, triggering a sharp drawdown across GPU supply chains and AI valuations."
+    },
+    {
+      "id": "open_weight_commoditization",
+      "title": "Open-Weight Commoditization & Margin Reset",
+      "tone": "twist",
+      "badge": "Margin Reset",
+      "conditionExpr": "margin_collapse >= 100",
+      "epilogue": "Frontier intelligence becomes a low-margin commodity; closed API moats erode while open-weight ecosystems and app builders capture the upside."
+    },
+    {
+      "id": "orderly_digestion",
+      "title": "Orderly CapEx Digestion & Soft Landing",
+      "tone": "dystopia",
+      "badge": "Soft Reset",
+      "conditionExpr": "soft_digestion >= 100",
+      "epilogue": "Power constraints and disciplined CFO guidance cool the arms race into a multi-year digestion cycle without a systemic market crash."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "cfo_vs_gpu_race",
+      "fromActor": "Hyperscaler CFOs",
+      "fromFactionId": "hyperscalers",
+      "toActor": "GPU Supply Chain",
+      "toFactionId": "hyperscalers",
+      "kind": "ally",
+      "label": "All-In Cluster Buildout",
+      "description": "Cloud leaders initially view under-investing as a bigger risk than over-investing in AI compute.",
+      "flipConditionExpr": "capex_bust >= 64",
+      "flippedKind": "rival",
+      "flippedLabel": "Emergency CapEx Freeze",
+      "flipHeadline": "Margin pressure forces cloud CFOs to pause multi-billion GPU expansion orders!",
+      "flipEffects": {
+        "meterDelta": { "capex_bust": 12, "supercycle": -8 },
+        "factionPowerDelta": { "wall_street_skeptics": 8, "hyperscalers": -6 },
+        "targetNodeId": "cloud_hq"
+      }
+    },
+    {
+      "id": "enterprise_to_oss",
+      "fromActor": "Fortune 500 CIOs",
+      "fromFactionId": "enterprise_buyers",
+      "toActor": "Open-Weight Frontier Hub",
+      "toFactionId": "open_weight_rebels",
+      "kind": "leverage",
+      "label": "Multi-Vendor Hedging",
+      "description": "Enterprises benchmark open-weight models mainly to negotiate lower proprietary API pricing.",
+      "flipConditionExpr": "margin_collapse >= 60",
+      "flippedKind": "ally",
+      "flippedLabel": "Full Open-Weight Migration",
+      "flipHeadline": "Major enterprises migrate production inference stacks to self-hosted open-weight models!",
+      "flipEffects": {
+        "meterDelta": { "margin_collapse": 14, "soft_digestion": 6 },
+        "factionPowerDelta": { "open_weight_rebels": 10, "hyperscalers": -6 },
+        "targetNodeId": "enterprise_it"
+      }
+    }
+  ],
+  "ledger": {
+    "title": "AI CapEx vs. Enterprise Revenue Conservation Ledger",
+    "summary": "Tracks annualized datacenter spend, verified enterprise AI revenue, and API gross margin via zero-eval AST formulas.",
+    "stocks": [
+      {
+        "id": "annual_capex_b",
+        "name": "Annualized AI CapEx Burn",
+        "unit": "$B",
+        "initial": 310,
+        "min": 80,
+        "max": 600,
+        "dailyDeltaExpr": "((supercycle - capex_bust) * 0.09 + seed_noise * 1.4)",
+        "formulaNote": "Daily CapEx pace expands on supercycle momentum and contracts under bust pressure",
+        "threshold": 420,
+        "thresholdDirection": "above",
+        "color": "#38bdf8"
+      },
+      {
+        "id": "enterprise_rev_b",
+        "name": "Verified Enterprise AI Revenue",
+        "unit": "$B",
+        "initial": 85,
+        "min": 10,
+        "max": 500,
+        "dailyDeltaExpr": "(supercycle * 0.085 + soft_digestion * 0.03 - capex_bust * 0.04 + seed_noise * 0.9)",
+        "formulaNote": "Production software & inference revenue compounding from enterprise adoption",
+        "threshold": 200,
+        "thresholdDirection": "above",
+        "color": "#22c55e"
+      },
+      {
+        "id": "api_margin_pct",
+        "name": "Proprietary API Gross Margin",
+        "unit": "%",
+        "initial": 62,
+        "min": 5,
+        "max": 90,
+        "dailyDeltaExpr": "-(margin_collapse * 0.035 - supercycle * 0.012 + seed_noise * 0.5)",
+        "formulaNote": "Compressed as open-weight models and price wars drive down per-token pricing",
+        "threshold": 30,
+        "thresholdDirection": "below",
+        "color": "#f59e0b"
+      },
+      {
+        "id": "grid_capacity_gw",
+        "name": "Available Datacenter Grid",
+        "unit": "GW",
+        "initial": 24,
+        "min": 4,
+        "max": 80,
+        "dailyDeltaExpr": "(soft_digestion * 0.008 - supercycle * 0.012 + seed_noise * 0.15)",
+        "formulaNote": "Net available power headroom after new cluster interconnection demand",
+        "threshold": 12,
+        "thresholdDirection": "below",
+        "color": "#a855f7"
+      }
+    ],
+    "derived": [
+      {
+        "id": "roi_coverage_pct",
+        "name": "Revenue / CapEx Coverage",
+        "unit": "%",
+        "expr": "round((enterprise_rev_b / max(1, annual_capex_b)) * 100)",
+        "formulaNote": "Verified Enterprise AI Revenue / Annualized AI CapEx Burn * 100%"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "margin_floor_breach",
+        "label": "API Margin Floor Breached",
+        "conditionExpr": "api_margin_pct <= 35",
+        "once": true,
+        "headline": "Closed API gross margins fall below 35%, sparking an immediate valuation repricing across model labs!",
+        "effects": { "meterDelta": { "margin_collapse": 10, "capex_bust": 6 } }
+      },
+      {
+        "id": "roi_inflection_reached",
+        "label": "50% CapEx Payback Crossed",
+        "conditionExpr": "roi_coverage_pct >= 50",
+        "once": true,
+        "headline": "Audited enterprise AI revenue crosses 50% of annual CapEx burn, silencing bubble skeptics!",
+        "effects": { "meterDelta": { "supercycle": 12, "capex_bust": -10 } }
+      }
+    ]
+  },
+  "nodeKindLabels": {
+    "hq": { "label": "Hyperscaler Command", "tip": "Executive CapEx allocation and cloud roadmap headquarters." },
+    "hub": { "label": "Capital & Demand Hub", "tip": "High-leverage junction between enterprise spend and Wall Street pricing." },
+    "residential": { "label": "Startup Ecosystem", "tip": "Broad AI developer and VC community sensitive to funding cycles." },
+    "industrial": { "label": "Physical Compute & Power", "tip": "Hard semiconductor fab and utility grid constraints." },
+    "secret": { "label": "Open-Weight Frontier", "tip": "Rapid efficiency breakthroughs that reshape proprietary moats." },
+    "military": { "label": "Regulatory Anchor", "tip": "Export controls and antitrust enforcement levers." }
+  }
+}

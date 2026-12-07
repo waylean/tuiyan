@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "three_body_deterrence",
+    "name": "三体威慑纪元执剑人会按开关吗",
+    "subtitle": "智子监控、水滴压境与黑暗森林广播之间的威慑博弈",
+    "eraLabel": "威慑纪元 · 地月与星海网络",
+    "startYear": 2212,
+    "startMonth": 1,
+    "stageType": "cosmic",
+    "themeAccent": "#38bdf8",
+    "surfaceLabel": "太阳系防务",
+    "shadowLabel": "智子与猜疑网",
+    "introRevealLines": [
+      "引力波宇宙广播系统上线，人类凭借“黑暗森林威慑”换来脆弱的半世纪和平。",
+      "但三体舰队从未放弃观测执剑人的威慑度，水滴探测器正静静游弋在近地轨道外沿。",
+      "警告：执剑人换届临近，地球舆论开始倾向温和妥协，威慑天平正在发生致命倾斜…"
+    ],
+    "narratorStyle": "硬核宏大宇宙社会学简报风格，冷峻克制、充满黑暗森林的压迫感",
+    "seed": 3332212
+  },
+  "visual": {
+    "terrainPreset": "orbital_sector",
+    "surfaceSwarm": "fleets",
+    "shadowSwarm": "probes",
+    "clashFx": "orbital_strike",
+    "corruptFx": "siren_lockdown",
+    "shadowHeatColor": "#f59e0b"
+  },
+  "balance": {
+    "leftLabel": "人类威慑与曲率希望",
+    "rightLabel": "威慑崩溃与殖民危机",
+    "leftColor": "#38bdf8",
+    "rightColor": "#f59e0b",
+    "ratioExpr": "clamp((100 - deterrence) * 0.6 + (trisolar_pressure * 0.4) - (curvature_tech * 0.25), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "solar_defense",
+      "name": "地球威慑理事会",
+      "shortName": "地球防务",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "维护引力波发射塔与太空舰队，竭力维系黑暗森林威慑并暗中探索曲率驱动。",
+      "initialPower": 52,
+      "aggressiveness": 0.45
+    },
+    {
+      "id": "escapism_front",
+      "name": "星舰光速派",
+      "shortName": "光速派",
+      "color": "#a78bfa",
+      "isHidden": false,
+      "description": "坚信威慑终将失效，秘密集结物理学家攻克光速飞船与黑域技术。",
+      "initialPower": 36,
+      "aggressiveness": 0.4
+    },
+    {
+      "id": "trisolar_fleet",
+      "name": "三体观测与水滴群",
+      "shortName": "三体先遣",
+      "color": "#f59e0b",
+      "isHidden": true,
+      "description": "通过智子实时评估人类执剑人的威慑度，伺机瞬间摧毁全部引力波发射站。",
+      "initialPower": 58,
+      "aggressiveness": 0.82
+    }
+  ],
+  "nodes": [
+    {
+      "id": "un_hq",
+      "name": "联合国行星总部",
+      "kind": "hq",
+      "landmark": "orbital_station",
+      "x": 0.48,
+      "y": 0.26,
+      "populationK": 820,
+      "initialFactionId": "solar_defense",
+      "initialOrder": 86,
+      "initialShadow": 28,
+      "initialPanic": 12
+    },
+    {
+      "id": "gravity_tower_1",
+      "name": "一号引力波发射塔",
+      "kind": "military",
+      "landmark": "antenna_array",
+      "x": 0.24,
+      "y": 0.34,
+      "populationK": 60,
+      "initialFactionId": "solar_defense",
+      "initialOrder": 90,
+      "initialShadow": 20,
+      "initialPanic": 10
+    },
+    {
+      "id": "gravity_tower_2",
+      "name": "太平洋引力波站",
+      "kind": "military",
+      "landmark": "antenna_array",
+      "x": 0.72,
+      "y": 0.64,
+      "populationK": 55,
+      "initialFactionId": "solar_defense",
+      "initialOrder": 88,
+      "initialShadow": 24,
+      "initialPanic": 12
+    },
+    {
+      "id": "asia_fleet",
+      "name": "亚洲太空舰队母港",
+      "kind": "hub",
+      "landmark": "orbital_station",
+      "x": 0.68,
+      "y": 0.32,
+      "populationK": 340,
+      "initialFactionId": "solar_defense",
+      "initialOrder": 84,
+      "initialShadow": 22,
+      "initialPanic": 14
+    },
+    {
+      "id": "curvature_lab",
+      "name": "掩体光速实验室",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.22,
+      "y": 0.7,
+      "populationK": 75,
+      "initialFactionId": "escapism_front",
+      "initialOrder": 78,
+      "initialShadow": 30,
+      "initialPanic": 16
+    },
+    {
+      "id": "sophons_blindzone",
+      "name": "智子盲区地堡",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.42,
+      "y": 0.78,
+      "populationK": 40,
+      "initialFactionId": "escapism_front",
+      "initialOrder": 82,
+      "initialShadow": 14,
+      "initialPanic": 10
+    },
+    {
+      "id": "eto_relay",
+      "name": "地球三体残余电台",
+      "kind": "secret",
+      "landmark": "antenna_array",
+      "x": 0.84,
+      "y": 0.44,
+      "populationK": 25,
+      "initialFactionId": "trisolar_fleet",
+      "initialOrder": 36,
+      "initialShadow": 80,
+      "initialPanic": 20
+    },
+    {
+      "id": "orbital_ring",
+      "name": "近地轨道防卫圈",
+      "kind": "hub",
+      "landmark": "orbital_station",
+      "x": 0.52,
+      "y": 0.5,
+      "populationK": 210,
+      "initialFactionId": "solar_defense",
+      "initialOrder": 80,
+      "initialShadow": 36,
+      "initialPanic": 18
+    },
+    {
+      "id": "lagrange_post",
+      "name": "拉格朗日监测站",
+      "kind": "industrial",
+      "landmark": "antenna_array",
+      "x": 0.82,
+      "y": 0.18,
+      "populationK": 35,
+      "initialFactionId": "trisolar_fleet",
+      "initialOrder": 48,
+      "initialShadow": 74,
+      "initialPanic": 22
+    },
+    {
+      "id": "europa_base",
+      "name": "木卫二深空前哨",
+      "kind": "industrial",
+      "landmark": "orbital_station",
+      "x": 0.16,
+      "y": 0.16,
+      "populationK": 50,
+      "initialFactionId": "escapism_front",
+      "initialOrder": 76,
+      "initialShadow": 26,
+      "initialPanic": 14
+    }
+  ],
+  "edges": [
+    {
+      "from": "europa_base",
+      "to": "gravity_tower_1",
+      "kind": "comms"
+    },
+    {
+      "from": "europa_base",
+      "to": "un_hq",
+      "kind": "comms"
+    },
+    {
+      "from": "gravity_tower_1",
+      "to": "un_hq",
+      "kind": "comms"
+    },
+    {
+      "from": "gravity_tower_1",
+      "to": "orbital_ring",
+      "kind": "comms"
+    },
+    {
+      "from": "gravity_tower_1",
+      "to": "curvature_lab",
+      "kind": "transit"
+    },
+    {
+      "from": "un_hq",
+      "to": "asia_fleet",
+      "kind": "comms"
+    },
+    {
+      "from": "un_hq",
+      "to": "orbital_ring",
+      "kind": "transit"
+    },
+    {
+      "from": "asia_fleet",
+      "to": "lagrange_post",
+      "kind": "comms"
+    },
+    {
+      "from": "asia_fleet",
+      "to": "eto_relay",
+      "kind": "comms"
+    },
+    {
+      "from": "asia_fleet",
+      "to": "gravity_tower_2",
+      "kind": "transit"
+    },
+    {
+      "from": "orbital_ring",
+      "to": "gravity_tower_2",
+      "kind": "comms"
+    },
+    {
+      "from": "orbital_ring",
+      "to": "sophons_blindzone",
+      "kind": "transit"
+    },
+    {
+      "from": "curvature_lab",
+      "to": "sophons_blindzone",
+      "kind": "comms"
+    },
+    {
+      "from": "sophons_blindzone",
+      "to": "gravity_tower_2",
+      "kind": "comms"
+    },
+    {
+      "from": "eto_relay",
+      "to": "gravity_tower_2",
+      "kind": "comms"
+    },
+    {
+      "from": "lagrange_post",
+      "to": "eto_relay",
+      "kind": "comms"
+    }
+  ],
+  "relics": [
+    {
+      "id": "swordholder_switch",
+      "name": "执剑人威慑开关",
+      "shortCode": "执剑",
+      "color": "#38bdf8",
+      "description": "决定两个文明生死存亡的引力波广播触发器。",
+      "initialFactionId": "solar_defense",
+      "initialHolderName": "罗辑（执剑人）",
+      "initialNodeId": "gravity_tower_1",
+      "powerBonus": 26,
+      "sideEffectMeterId": "deterrence",
+      "sideEffectPerWeek": 0.8
+    },
+    {
+      "id": "waterdrop_probe",
+      "name": "强互作用力水滴",
+      "shortCode": "水滴",
+      "color": "#f59e0b",
+      "description": "绝对光滑的强互作用力探测器，专门压制发射塔与轨道舰队。",
+      "initialFactionId": "trisolar_fleet",
+      "initialHolderName": "三体先遣队",
+      "initialNodeId": "lagrange_post",
+      "powerBonus": 28,
+      "sideEffectMeterId": "trisolar_pressure",
+      "sideEffectPerWeek": 1.5
+    },
+    {
+      "id": "curvature_core",
+      "name": "光速曲率引擎原型",
+      "shortCode": "曲率",
+      "color": "#a78bfa",
+      "description": "唯一能带领人类跳出太阳系二维化宿命的航迹技术核心。",
+      "initialFactionId": "escapism_front",
+      "initialHolderName": "维德团队",
+      "initialNodeId": "curvature_lab",
+      "powerBonus": 18,
+      "sideEffectMeterId": "curvature_tech",
+      "sideEffectPerWeek": 1.8
+    }
+  ],
+  "meters": [
+    {
+      "id": "deterrence",
+      "name": "执剑人威慑度",
+      "icon": "shield",
+      "description": "三体对人类敢于同归于尽的信任概率；跌破 10% 将瞬间招致水滴全线突袭！",
+      "color": "#38bdf8",
+      "initial": 76,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(deterrence - 1.4 - (avg_shadow * 0.02) + (relics_solar_defense * 0.7), 0, 100)"
+    },
+    {
+      "id": "trisolar_pressure",
+      "name": "三体突袭态势",
+      "icon": "zap",
+      "description": "水滴锁定全部引力波塔的准备进度；达到 100% 地球防务瞬间瓦解进入保留地纪元。",
+      "color": "#f59e0b",
+      "initial": 18,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(trisolar_pressure + (deterrence < 45 ? 2.8 : 1.0) + (power_trisolar_fleet * 0.025) - (power_solar_defense * 0.02), 0, 100)",
+      "warningThreshold": 72
+    },
+    {
+      "id": "curvature_tech",
+      "name": "光速曲率研发",
+      "icon": "rocket",
+      "description": "突破光速航行的终极技术进度；达到 100% 人类星舰冲出星系开辟新纪元。",
+      "color": "#a78bfa",
+      "initial": 12,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(curvature_tech + (power_escapism_front * 0.06) + (relics_escapism_front * 1.2), 0, 100)"
+    },
+    {
+      "id": "broadcast_risk",
+      "name": "黑暗森林广播值",
+      "icon": "radio",
+      "description": "引力波坐标泄露风险；达到 100% 将向全宇宙广播坐标引发双文明同归于尽。",
+      "color": "#ef4444",
+      "initial": 10,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(broadcast_risk + (avg_panic * 0.04) + (relic_transfers * 0.45), 0, 100)",
+      "warningThreshold": 75
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "hardliner_swordholder",
+      "title": "强硬派接任新执剑人",
+      "tag": "威慑拉满",
+      "description": "拒绝温情候选人，将威慑开关交给威慑度高达 98% 的冷酷战略家。",
+      "butterflyPreview": "威慑度飙升 +32%、三体突袭大幅受挫，但广播失控风险同步上升。",
+      "effects": {
+        "meterDelta": {
+          "deterrence": 32,
+          "trisolar_pressure": -20,
+          "broadcast_risk": 14
+        },
+        "factionPowerDelta": {
+          "solar_defense": 14,
+          "trisolar_fleet": -12
+        },
+        "targetNodeId": "gravity_tower_1",
+        "transferRelicId": "swordholder_switch",
+        "transferToFactionId": "solar_defense",
+        "transferHolderName": "维德（执剑人）",
+        "spawnNews": "星际快讯：强硬派执剑人就职，智子评估威慑度瞬间飙升至 98%，三体舰队紧急减速！"
+      }
+    },
+    {
+      "id": "unban_curvature_research",
+      "title": "解除光速飞船研究禁令",
+      "tag": "科技突围",
+      "description": "联合国秘密默许星环城动用全部反物质资源加速曲率驱动试验。",
+      "butterflyPreview": "光速曲率进度跃升 +26% 并持续加速，但引发星际社会逃亡主义争议。",
+      "durationWeeks": 8,
+      "effects": {
+        "meterDelta": {
+          "curvature_tech": 26,
+          "deterrence": -8
+        },
+        "meterWeeklyDelta": {
+          "curvature_tech": 2.5
+        },
+        "factionPowerDelta": {
+          "escapism_front": 16
+        },
+        "targetNodeId": "curvature_lab",
+        "spawnNews": "绝密泄露：掩体实验室成功制造出第一条微观光速航迹，逃亡派士气大振！"
+      }
+    },
+    {
+      "id": "waterdrop_blitz",
+      "title": "水滴群高速抵近引力波发射塔",
+      "tag": "危机骤降",
+      "description": "三体捕捉到地球舆论软化信号，六枚水滴突然加速突破拉格朗日警戒线！",
+      "butterflyPreview": "三体突袭态势暴涨 +26%、威慑度暴跌，全太阳系进入最高战备状态。",
+      "effects": {
+        "meterDelta": {
+          "trisolar_pressure": 26,
+          "deterrence": -20,
+          "broadcast_risk": 12
+        },
+        "factionPowerDelta": {
+          "trisolar_fleet": 16,
+          "solar_defense": -10
+        },
+        "panicDeltaAll": 20,
+        "targetNodeId": "orbital_ring",
+        "spawnNews": "最高警报：六枚水滴突破近地轨道防卫圈，距一号引力波塔仅剩 12 分钟！"
+      }
+    },
+    {
+      "id": "gravity_ship_launch",
+      "title": "「万有引力号」深空孤舰启动广播预案",
+      "tag": "终极博弈",
+      "description": "远在太阳系外的深空舰进入独立广播战备状态，彻底脱离地球政局束缚。",
+      "butterflyPreview": "威慑度回升 +18%，但宇宙坐标广播风险大幅提高 +28%。",
+      "effects": {
+        "meterDelta": {
+          "deterrence": 18,
+          "broadcast_risk": 28,
+          "trisolar_pressure": -12
+        },
+        "factionPowerDelta": {
+          "solar_defense": 10
+        },
+        "targetNodeId": "europa_base",
+        "spawnNews": "深空电报：万有引力号开启独立引力波天线，全人类与三体同时屏住呼吸。"
+      }
+    },
+    {
+      "id": "sophon_cultural_detente",
+      "title": "智子文化交流打破猜疑链",
+      "tag": "意外变数",
+      "description": "两个文明在艺术与科学领域展开深度互信对话，激进派势力同时边缘化。",
+      "butterflyPreview": "广播风险与三体突袭大幅下降，曲率研发获得跨文明理论启发。",
+      "effects": {
+        "meterDelta": {
+          "trisolar_pressure": -22,
+          "broadcast_risk": -20,
+          "curvature_tech": 16
+        },
+        "factionPowerDelta": {
+          "escapism_front": 12,
+          "trisolar_fleet": -10
+        },
+        "panicDeltaAll": -18,
+        "targetNodeId": "un_hq",
+        "spawnNews": "历史时刻：三体公开部分基础物理维度数据，太阳系紧张态势显著缓和。"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "tb_low_det",
+      "conditionExpr": "deterrence <= 40",
+      "headline": "战略警告：智子监测显示地球威慑度跌破安全红线，水滴开始调整轨道！",
+      "once": true
+    },
+    {
+      "id": "tb_curv",
+      "conditionExpr": "curvature_tech >= 60",
+      "headline": "星海曙光：第一艘全尺寸光速试验舰进入总装，人类即将掌握航迹技术。",
+      "once": true
+    },
+    {
+      "id": "tb_broad",
+      "conditionExpr": "broadcast_risk >= 65",
+      "headline": "暗林倒计时：引力波天线充能至临界点，全宇宙的目光随时可能投向太阳系。",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "curvature_exodus",
+      "title": "光速航迹 · 星海逃亡纪元",
+      "tone": "utopia",
+      "badge": "光速飞升线",
+      "conditionExpr": "curvature_tech >= 100",
+      "epilogue": "数十艘曲率驱动星舰拖曳着银色航迹冲出太阳系，人类摆脱了黑暗森林的单星囚笼，将文明火种播撒向无垠银河。"
+    },
+    {
+      "id": "dark_forest_broadcast",
+      "title": "黑暗森林广播 · 坐标暴露",
+      "tone": "cataclysm",
+      "badge": "同归于尽线",
+      "conditionExpr": "broadcast_risk >= 100",
+      "epilogue": "引力波脉冲穿透星海，三体与太阳系坐标同步暴露于宇宙猎手视野。两个纠缠百年的文明在星际清道夫降临前迎来了共同的终局。"
+    },
+    {
+      "id": "reservation_era",
+      "title": "威慑崩溃 · 澳大利亚保留地",
+      "tone": "dystopia",
+      "badge": "殖民沦陷线",
+      "conditionExpr": "trisolar_pressure >= 100 || deterrence <= 0",
+      "epilogue": "水滴在十分钟内洞穿了全部引力波发射塔。三体第一舰队缓缓驶入太阳系，人类失去了反抗筹码，被迫退入狭小的地球保留地。"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "tb_swordholder_deterrence",
+      "fromActor": "地球威慑理事会",
+      "fromFactionId": "solar_defense",
+      "toActor": "三体先遣水滴群",
+      "toFactionId": "trisolar_fleet",
+      "kind": "leverage",
+      "label": "黑暗森林威慑制衡",
+      "description": "引力波广播按钮维系着脆弱的战略平衡，智子实时评估执剑人的按下意愿。",
+      "flipConditionExpr": "deterrence <= 38",
+      "flippedKind": "rival",
+      "flippedLabel": "威慑归零水滴突袭",
+      "flipHeadline": "智子判定新任执剑人威慑度跌破底线，近地水滴群瞬间加速直扑引力波发射塔！",
+      "flipEffects": {
+        "meterDelta": {
+          "trisolar_pressure": 18,
+          "deterrence": -14
+        },
+        "factionPowerDelta": {
+          "trisolar_fleet": 12,
+          "solar_defense": -10
+        },
+        "targetNodeId": "gravity_tower_1"
+      }
+    },
+    {
+      "id": "tb_escapism_split",
+      "fromActor": "星舰光速派",
+      "fromFactionId": "escapism_front",
+      "toActor": "地球威慑理事会",
+      "toFactionId": "solar_defense",
+      "kind": "ally",
+      "label": "秘密曲率技术协作",
+      "description": "光速派在掩体计划框架下隐秘推进曲率驱动实验，但在威慑危急时会优先保障逃亡火种。",
+      "flipConditionExpr": "trisolar_pressure >= 68",
+      "flippedKind": "leverage",
+      "flippedLabel": "强行点火突围",
+      "flipHeadline": "面对太阳系防线告急，星舰光速派拒绝交出试验舰，强行启动曲率引擎突围！",
+      "flipEffects": {
+        "meterDelta": {
+          "curvature_tech": 14,
+          "broadcast_risk": 8
+        },
+        "factionPowerDelta": {
+          "escapism_front": 10,
+          "solar_defense": -4
+        },
+        "targetNodeId": "asia_fleet"
+      }
+    }
+  ],
+  "nodeKindLabels": {
+    "hq": { "label": "行星战略中枢", "tip": "负责执剑人交接与太阳系防务协调的最高决策机构。" },
+    "hub": { "label": "星际舰队母港", "tip": "太空舰队集结与轨道交通枢纽，决定近地轨道防御响应速度。" },
+    "residential": { "label": "地球社会与民意圈", "tip": "人类公众舆论与心理预期聚集区，直接左右对执剑人的信任与威慑度。" },
+    "industrial": { "label": "曲率与工程基地", "tip": "光速飞船研发与太空工业设施，是文明跳出单星囚笼的物质基础。" },
+    "secret": { "label": "智子暗影与隐秘节点", "tip": "高隐蔽度战略要地，常为智子监控盲区、秘密计划或水滴渗透的策源地。" },
+    "military": { "label": "引力波威慑阵地", "tip": "部署黑暗森林广播天线的核心军事支点，一旦被水滴悉数摧毁威慑即归零。" }
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "zombie_day_zero",
+    "name": "丧尸零号日孤城能否守住防线",
+    "subtitle": "病原体泄露后检疫防线、零号样本与焦土协议的生死竞速",
+    "eraLabel": "第 0 日 · 滨海隔离区",
+    "startYear": 2026,
+    "startMonth": 10,
+    "stageType": "metro",
+    "themeAccent": "#10b981",
+    "surfaceLabel": "防线秩序",
+    "shadowLabel": "感染热力",
+    "introRevealLines": [
+      "凌晨 03:15，中心医院急诊部出现首例咬伤狂躁症患者，地铁早高峰将其带向全城。",
+      "军方紧急切断跨海大桥实施封城，唯一能合成血清的“零号样本箱”正困在沦陷区边缘。",
+      "警报：地铁换乘枢纽已失控，你必须决定是死守疫苗线，还是眼看孤城坠入死寂…"
+    ],
+    "narratorStyle": "《瘟疫公司》与《釜山行》式紧急灾变战报风，节奏紧迫、冷酷写实",
+    "seed": 20261031
+  },
+  "visual": {
+    "terrainPreset": "coastal_metro",
+    "surfaceSwarm": "traffic",
+    "shadowSwarm": "horde",
+    "clashFx": "bio_bloom",
+    "corruptFx": "siren_lockdown",
+    "shadowHeatColor": "#10b981"
+  },
+  "balance": {
+    "leftLabel": "隔离防线与希望",
+    "rightLabel": "感染全面失控",
+    "leftColor": "#38bdf8",
+    "rightColor": "#10b981",
+    "ratioExpr": "clamp((infection_rate * 0.65 + purge_countdown * 0.35) - (vaccine_progress * 0.4), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "quarantine_force",
+      "name": "联合防卫军",
+      "shortName": "防卫军",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "驻守隔离墙与撤离港口的武装部队，努力维持最后的安全区秩序。",
+      "initialPower": 55,
+      "aggressiveness": 0.6
+    },
+    {
+      "id": "survivor_union",
+      "name": "市民幸存者联盟",
+      "shortName": "幸存者",
+      "color": "#facc15",
+      "isHidden": false,
+      "description": "由医生、工程师与市民自发组建的互助网络，全力护送零号样本推进血清研发。",
+      "initialPower": 38,
+      "aggressiveness": 0.4
+    },
+    {
+      "id": "infected_horde",
+      "name": "感染者尸潮",
+      "shortName": "尸潮",
+      "color": "#10b981",
+      "isHidden": true,
+      "description": "沿地铁与主干道疯狂扩散的感染集群，正在不断向高阶变异进化。",
+      "initialPower": 50,
+      "aggressiveness": 0.95
+    }
+  ],
+  "nodes": [
+    {
+      "id": "central_hospital",
+      "name": "中心医院（零号点）",
+      "kind": "secret",
+      "roleLabel": "病原零号爆发点",
+      "description": "首例咬伤狂躁症患者的急诊爆发地与零号样本最初来源，防线失守后将成为高危感染策源地。",
+      "x": 0.28,
+      "y": 0.34,
+      "populationK": 140,
+      "initialFactionId": "infected_horde",
+      "initialOrder": 30,
+      "initialShadow": 82,
+      "initialPanic": 65
+    },
+    {
+      "id": "metro_hub",
+      "name": "中央地铁枢纽",
+      "kind": "hub",
+      "x": 0.46,
+      "y": 0.44,
+      "populationK": 520,
+      "initialFactionId": "infected_horde",
+      "initialOrder": 42,
+      "initialShadow": 66,
+      "initialPanic": 52
+    },
+    {
+      "id": "downtown",
+      "name": "金融商业区",
+      "kind": "hub",
+      "x": 0.54,
+      "y": 0.24,
+      "populationK": 410,
+      "initialFactionId": "quarantine_force",
+      "initialOrder": 76,
+      "initialShadow": 28,
+      "initialPanic": 28
+    },
+    {
+      "id": "bio_tower",
+      "name": "生物医药研究院",
+      "kind": "hq",
+      "x": 0.76,
+      "y": 0.3,
+      "populationK": 95,
+      "initialFactionId": "survivor_union",
+      "initialOrder": 84,
+      "initialShadow": 18,
+      "initialPanic": 20
+    },
+    {
+      "id": "north_shelter",
+      "name": "北区体育馆避难所",
+      "kind": "residential",
+      "x": 0.36,
+      "y": 0.16,
+      "populationK": 310,
+      "initialFactionId": "survivor_union",
+      "initialOrder": 82,
+      "initialShadow": 16,
+      "initialPanic": 24
+    },
+    {
+      "id": "bridge_gate",
+      "name": "跨海大桥封锁线",
+      "kind": "military",
+      "x": 0.84,
+      "y": 0.58,
+      "populationK": 120,
+      "initialFactionId": "quarantine_force",
+      "initialOrder": 90,
+      "initialShadow": 14,
+      "initialPanic": 18
+    },
+    {
+      "id": "south_housing",
+      "name": "南城老居民区",
+      "kind": "residential",
+      "x": 0.32,
+      "y": 0.72,
+      "populationK": 460,
+      "initialFactionId": "quarantine_force",
+      "initialOrder": 64,
+      "initialShadow": 38,
+      "initialPanic": 35
+    },
+    {
+      "id": "cargo_dock",
+      "name": "深水货运码头",
+      "kind": "industrial",
+      "x": 0.64,
+      "y": 0.78,
+      "populationK": 180,
+      "initialFactionId": "quarantine_force",
+      "initialOrder": 72,
+      "initialShadow": 26,
+      "initialPanic": 26
+    },
+    {
+      "id": "military_base",
+      "name": "城东军用机场",
+      "kind": "military",
+      "x": 0.82,
+      "y": 0.82,
+      "populationK": 90,
+      "initialFactionId": "quarantine_force",
+      "initialOrder": 92,
+      "initialShadow": 10,
+      "initialPanic": 12
+    },
+    {
+      "id": "west_subway",
+      "name": "西郊铁路编组站",
+      "kind": "industrial",
+      "x": 0.16,
+      "y": 0.56,
+      "populationK": 150,
+      "initialFactionId": "infected_horde",
+      "initialOrder": 38,
+      "initialShadow": 62,
+      "initialPanic": 45
+    }
+  ],
+  "edges": [
+    {
+      "from": "north_shelter",
+      "to": "central_hospital",
+      "kind": "highway"
+    },
+    {
+      "from": "north_shelter",
+      "to": "downtown",
+      "kind": "highway"
+    },
+    {
+      "from": "central_hospital",
+      "to": "metro_hub",
+      "kind": "transit"
+    },
+    {
+      "from": "central_hospital",
+      "to": "west_subway",
+      "kind": "transit"
+    },
+    {
+      "from": "west_subway",
+      "to": "south_housing",
+      "kind": "highway"
+    },
+    {
+      "from": "metro_hub",
+      "to": "downtown",
+      "kind": "transit"
+    },
+    {
+      "from": "metro_hub",
+      "to": "south_housing",
+      "kind": "transit"
+    },
+    {
+      "from": "metro_hub",
+      "to": "cargo_dock",
+      "kind": "highway"
+    },
+    {
+      "from": "downtown",
+      "to": "bio_tower",
+      "kind": "highway"
+    },
+    {
+      "from": "bio_tower",
+      "to": "bridge_gate",
+      "kind": "highway"
+    },
+    {
+      "from": "south_housing",
+      "to": "cargo_dock",
+      "kind": "highway"
+    },
+    {
+      "from": "cargo_dock",
+      "to": "bridge_gate",
+      "kind": "sea"
+    },
+    {
+      "from": "cargo_dock",
+      "to": "military_base",
+      "kind": "highway"
+    },
+    {
+      "from": "bridge_gate",
+      "to": "military_base",
+      "kind": "highway"
+    }
+  ],
+  "relics": [
+    {
+      "id": "zero_sample",
+      "name": "零号抗体样本箱",
+      "shortCode": "血清",
+      "color": "#38bdf8",
+      "description": "低温保存的天然免疫者血样，只要掌握在人类手中即可持续推动疫苗研发。",
+      "initialFactionId": "survivor_union",
+      "initialHolderName": "陈岚医生",
+      "initialNodeId": "bio_tower",
+      "powerBonus": 18,
+      "sideEffectMeterId": "vaccine_progress",
+      "sideEffectPerWeek": 2.2
+    },
+    {
+      "id": "armored_convoy",
+      "name": "重装清道夫车队",
+      "shortCode": "装甲",
+      "color": "#facc15",
+      "description": "机动火力支队，专门打通被尸潮截断的补给走廊。",
+      "initialFactionId": "quarantine_force",
+      "initialHolderName": "陆战一营",
+      "initialNodeId": "bridge_gate",
+      "powerBonus": 22
+    },
+    {
+      "id": "alpha_mutant",
+      "name": "变异母体 Alpha",
+      "shortCode": "母体",
+      "color": "#10b981",
+      "description": "具备群聚号召力的高阶变异体，所到之处加速周边区域陷落。",
+      "initialFactionId": "infected_horde",
+      "initialHolderName": "Alpha-01",
+      "initialNodeId": "central_hospital",
+      "powerBonus": 24,
+      "sideEffectMeterId": "infection_rate",
+      "sideEffectPerWeek": 1.6
+    }
+  ],
+  "meters": [
+    {
+      "id": "infection_rate",
+      "name": "全城感染率",
+      "icon": "biohazard",
+      "description": "城市人口被病原体感染的比例；达到 100% 城市彻底沦为死城。",
+      "color": "#10b981",
+      "initial": 22,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(infection_rate + (avg_shadow * 0.065) - (power_quarantine_force * 0.04) - (vaccine_progress * 0.02), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "vaccine_progress",
+      "name": "血清量产进度",
+      "icon": "shield",
+      "description": "针对病原体的特效阻断疫苗研发度；达到 100% 即可逆转疫情迎来新生。",
+      "color": "#38bdf8",
+      "initial": 10,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(vaccine_progress + (power_survivor_union * 0.065) + (relics_survivor_union * 1.4) - (avg_panic * 0.02), 0, 100)"
+    },
+    {
+      "id": "purge_countdown",
+      "name": "焦土净化倒计时",
+      "icon": "flame",
+      "description": "外部指挥部评估失控后启动无差别燃烧净化的进度；达到 100% 将抹平整座城市。",
+      "color": "#ef4444",
+      "initial": 8,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(purge_countdown + (infection_rate > 45 ? 2.4 : 0.7) + (avg_panic * 0.025) - (vaccine_progress * 0.025), 0, 100)",
+      "warningThreshold": 72
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "subway_flood_seal",
+      "title": "炸毁中央地铁隧道阻断尸潮",
+      "tag": "铁腕封锁",
+      "description": "工兵爆破核心换乘隧道，以牺牲半城交通换取宝贵的防线喘息时间。",
+      "butterflyPreview": "全城感染率骤降 -18%、防卫军稳住阵脚，但市民恐慌短期攀升。",
+      "effects": {
+        "meterDelta": {
+          "infection_rate": -18,
+          "purge_countdown": -10
+        },
+        "factionPowerDelta": {
+          "quarantine_force": 12,
+          "infected_horde": -14
+        },
+        "shadowDeltaAll": -14,
+        "panicDeltaAll": 10,
+        "targetNodeId": "metro_hub",
+        "spawnNews": "紧急通报：中央地铁干线实施定向爆破，感染扩散速率大幅受挫。"
+      }
+    },
+    {
+      "id": "open_lab_data",
+      "title": "全球开源病原体基因序列",
+      "tag": "科研冲刺",
+      "description": "研究院突破封锁将样本测序上传至卫星网，全球数百家实验室同步协助攻关。",
+      "butterflyPreview": "血清进度直接跃升 +25% 且每周研发加速，焦土倒计时推迟！",
+      "durationWeeks": 8,
+      "effects": {
+        "meterDelta": {
+          "vaccine_progress": 25,
+          "purge_countdown": -14
+        },
+        "meterWeeklyDelta": {
+          "vaccine_progress": 2.6
+        },
+        "factionPowerDelta": {
+          "survivor_union": 14
+        },
+        "targetNodeId": "bio_tower",
+        "spawnNews": "突破进展：全球联合实验室锁定病原体受体，特效血清进入临床量产冲刺！"
+      }
+    },
+    {
+      "id": "airborne_mutation",
+      "title": "病原体演化出气溶胶短距传播",
+      "tag": "灾变升级",
+      "description": "中心医院废墟的强毒株完成变异，普通口罩已无法完全阻隔感染。",
+      "butterflyPreview": "感染率与焦土倒计时暴涨，全城感染热力迅速变红，防线岌岌可危。",
+      "durationWeeks": 6,
+      "effects": {
+        "meterDelta": {
+          "infection_rate": 22,
+          "purge_countdown": 16
+        },
+        "meterWeeklyDelta": {
+          "infection_rate": 2.2
+        },
+        "factionPowerDelta": {
+          "infected_horde": 16
+        },
+        "shadowDeltaAll": 16,
+        "panicDeltaAll": 18,
+        "targetNodeId": "central_hospital",
+        "spawnNews": "黑色预警：疾控中心确认病原体发生空气传播变异，高危区请立即撤离！"
+      }
+    },
+    {
+      "id": "shelter_riot",
+      "title": "避难所配给断绝引发暴动",
+      "tag": "秩序危机",
+      "description": "连日封锁导致水源与药品短缺，北区避难所秩序崩盘并冲破内层隔离网。",
+      "butterflyPreview": "全城秩序下降、恐慌飙升，但幸存者被迫武装化获得更强自卫能力。",
+      "effects": {
+        "meterDelta": {
+          "infection_rate": 12,
+          "purge_countdown": 12
+        },
+        "factionPowerDelta": {
+          "quarantine_force": -12,
+          "survivor_union": 8
+        },
+        "orderDeltaAll": -16,
+        "panicDeltaAll": 16,
+        "targetNodeId": "north_shelter",
+        "spawnNews": "现场直击：北区体育馆避难所爆发大规模冲突，部分隔离闸门已失效。"
+      }
+    },
+    {
+      "id": "symbiotic_strain",
+      "title": "发现无症状“共生免疫者”群体",
+      "tag": "意外演化",
+      "description": "南城居民区出现数百名被咬伤却保持清醒理智的变异免疫者，令尸潮困惑退避。",
+      "butterflyPreview": "大幅推进血清研发并压制感染率，为城市打开奇特的进化生机。",
+      "effects": {
+        "meterDelta": {
+          "vaccine_progress": 18,
+          "infection_rate": -14
+        },
+        "factionPowerDelta": {
+          "survivor_union": 18,
+          "infected_horde": -10
+        },
+        "orderDeltaAll": 10,
+        "targetNodeId": "south_housing",
+        "spawnNews": "医学奇迹：南城出现大规模共生免疫人群，人类与病原体迎来意外转折！"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "z_bridge",
+      "conditionExpr": "infection_rate >= 35",
+      "headline": "封锁通告：跨海大桥全线关闭，任何未经检疫船只禁止离开深水码头。",
+      "once": true
+    },
+    {
+      "id": "z_purge_warn",
+      "conditionExpr": "purge_countdown >= 60",
+      "headline": "绝密泄露：战略空军已进入待命状态，若疫情失控将执行“焦土净化协议”。",
+      "once": true
+    },
+    {
+      "id": "z_vax_hope",
+      "conditionExpr": "vaccine_progress >= 65",
+      "headline": "曙光初现：首批阻断血清已在研究院下线，武装车队正全速运往各避难所。",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "vaccine_victory",
+      "title": "血清量产 · 孤城重获新生",
+      "tone": "utopia",
+      "badge": "治愈生还线",
+      "conditionExpr": "vaccine_progress >= 100",
+      "epilogue": "特种气雾血清覆盖了整座滨海都市，狂躁的尸潮在黎明前逐渐沉寂。隔离墙缓缓打开，伤痕累累的孤城守住了人类文明的火种。"
+    },
+    {
+      "id": "dead_city",
+      "title": "防线崩塌 · 沉默死城纪元",
+      "tone": "cataclysm",
+      "badge": "沦陷死城线",
+      "conditionExpr": "infection_rate >= 100",
+      "epilogue": "最后一座军用机场的信号塔在深夜熄灭，跨海大桥被永久炸毁。昔日繁华的滨海大都会彻底沦为变异母体盘踞的寂静禁区。"
+    },
+    {
+      "id": "scorched_earth",
+      "title": "焦土净化 · 灰烬里的止损",
+      "tone": "dystopia",
+      "badge": "焦土毁灭线",
+      "conditionExpr": "purge_countdown >= 100",
+      "epilogue": "高空投下的温压净化弹在凌晨照亮了整片海岸线。病原体与未能撤离的百万市民一同化作焦土，外部世界得以保全，却留下了永恒的创伤纪念碑。"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "zombie_sample_escort",
+      "fromActor": "市民幸存者联盟",
+      "fromFactionId": "survivor_union",
+      "toActor": "联合防卫军",
+      "toFactionId": "quarantine_force",
+      "kind": "ally",
+      "label": "零号样本联合护送",
+      "description": "幸存者与防卫军共同护送零号样本前往生物研究院，但焦土协议一旦泄露，信任将瞬间撕裂。",
+      "flipConditionExpr": "purge_countdown >= 65",
+      "flippedKind": "rival",
+      "flippedLabel": "焦土泄密信任破裂",
+      "flipHeadline": "焦土净化倒计时泄露！市民幸存者拒绝服从封锁令，防线内爆发抢夺撤离通道的冲突！",
+      "flipEffects": {
+        "meterDelta": {
+          "infection_rate": 10,
+          "purge_countdown": 8
+        },
+        "factionPowerDelta": {
+          "quarantine_force": -8,
+          "survivor_union": 6
+        },
+        "targetNodeId": "bio_tower"
+      }
+    },
+    {
+      "id": "zombie_metro_breach",
+      "fromActor": "感染者尸潮",
+      "fromFactionId": "infected_horde",
+      "toActor": "联合防卫军",
+      "toFactionId": "quarantine_force",
+      "kind": "rival",
+      "label": "地下隧道渗透压迫",
+      "description": "尸潮沿地铁换乘网络持续冲击地面隔离墙，一旦感染率突破阈值将引发多点同时失守。",
+      "flipConditionExpr": "infection_rate >= 62",
+      "flippedKind": "rival",
+      "flippedLabel": "隔离墙全面突破",
+      "flipHeadline": "中央地铁枢纽彻底失守，变异集群从地下通道涌入金融区迫使防卫军全线收缩！",
+      "flipEffects": {
+        "meterDelta": {
+          "infection_rate": 12,
+          "vaccine_progress": -6
+        },
+        "factionPowerDelta": {
+          "infected_horde": 12,
+          "quarantine_force": -8
+        },
+        "targetNodeId": "downtown"
+      }
+    }
+  ],
+  "nodeKindLabels": {
+    "hq": { "label": "科研与指挥据点", "tip": "负责血清研发或防线指挥的核心据点，守住它才能维系生还希望。" },
+    "hub": { "label": "交通与扩散枢纽", "tip": "地铁与城市主干道交汇点，一旦失守感染将迅速蔓延至全城。" },
+    "residential": { "label": "市民与避难区", "tip": "大量幸存市民聚集区，恐慌与感染一旦叠加极易引发防线踩踏。" },
+    "industrial": { "label": "城市生命线设施", "tip": "电力、港口与物资转运支点，决定隔离区的持续运转与撤离能力。" },
+    "secret": { "label": "高危病原策源点", "tip": "病原体爆发与变异样本集中的高危禁区，高风险但藏有血清关键线索。" },
+    "military": { "label": "军事隔离防线", "tip": "重兵布防的隔离墙与撤离通道，直接决定孤城能否挡住尸潮。" }
+  }
+}

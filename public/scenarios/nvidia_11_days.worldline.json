@@ -1,0 +1,942 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "nvidia_11_days",
+    "name": "黄仁勋听证会到底会怎么发展",
+    "subtitle": "请辞、11天返聘与国会听证交织，关键人物风险与华尔街博弈推演",
+    "eraLabel": "2026.11.12 起 · 真实事件对照推演",
+    "startYear": 2026,
+    "startMonth": 11,
+    "startDay": 12,
+    "meterStepDays": 3,
+    "stageType": "metro",
+    "themeAccent": "#76b900",
+    "surfaceLabel": "资本与供应链",
+    "shadowLabel": "做空与监管热力",
+    "introRevealLines": [
+      "2026年11月12日，黄仁勋因个人行为规范违纪与涉新加坡客户 Megaspeed 关联风波主动请辞，CFO Colette Kress 临危受命担任临时 CEO。",
+      "一边是华尔街“关键人物风险”做空潮与 DOJ/SEC 审查，另一边是“Stand with Jensen”破18万联署、$1158亿单季财报与2年加速 RSU 稳军心。",
+      "现实中他在第11天光速返聘，却在12月3日参议院听证遭两党炮轰、12月10日还将面临众议院闭门听证——你的平行种子会走向哪条世界线？"
+    ],
+    "hookHeadline": "黄仁勋 11 日光速返聘后，12 月 10 日闭门听证会引爆哪种终局？",
+    "quickFacts": [
+      {
+        "tag": "11.12 突发请辞",
+        "title": "违纪风波离职",
+        "detail": "涉 Megaspeed 关联调查，CFO 临危暂代"
+      },
+      {
+        "tag": "11.23 光速反转",
+        "title": "11 天全票返聘",
+        "detail": "18万联署 + $1158亿财报 + 2年加速RSU"
+      },
+      {
+        "tag": "12.10 即将开庭",
+        "title": "众院闭门听证",
+        "detail": "参院炮轰后三赴国会山，监管空头施压",
+        "highlight": true
+      }
+    ],
+    "narratorStyle": "华尔街日报与彭博终端式硬核财经战报风格，聚焦公司治理、衍生品资本博弈、供应链交付与华盛顿出口管制听证",
+    "seed": 20261112
+  },
+  "visual": {
+    "terrainPreset": "strategic_grid",
+    "surfaceSwarm": "traffic",
+    "shadowSwarm": "probes",
+    "clashFx": "orbital_strike",
+    "corruptFx": "window_corrupt",
+    "shadowHeatColor": "#f43f5e"
+  },
+  "balance": {
+    "leftLabel": "算力帝国稳盘与返聘",
+    "rightLabel": "抛售崩盘与监管重构",
+    "leftColor": "#76b900",
+    "rightColor": "#f43f5e",
+    "ratioExpr": "clamp((market_panic * 0.44 + supply_defection * 0.34 + regulatory_grip * 0.28) - (return_momentum * 0.38), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "founder_alliance",
+      "name": "返聘派 · 硅谷盟友与核心研发",
+      "shortName": "返聘派",
+      "color": "#76b900",
+      "isHidden": false,
+      "description": "“Stand with Jensen”超18万联署人、马斯克等硅谷领袖、核心 CUDA 工程师与力挺 AI 生态稳定的政商游说力量。",
+      "initialPower": 52,
+      "aggressiveness": 0.65
+    },
+    {
+      "id": "board_governance",
+      "name": "治理派 · 独立董事会与临时高管",
+      "shortName": "董事会",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "以临时 CEO Colette Kress 与首位独立董事长 Harvey C. Jones 为核心，夹在公司合规底线、养老金股东问责与业务稳盘之间。",
+      "initialPower": 46,
+      "aggressiveness": 0.44
+    },
+    {
+      "id": "short_sellers",
+      "name": "空头派 · 华尔街波动与做空资本",
+      "shortName": "华尔街空头",
+      "color": "#f43f5e",
+      "isHidden": true,
+      "description": "紧盯“关键人物风险”与听证会口径矛盾，密集布局看跌期权放大纳斯达克估值杀跌与波动率踩踏。",
+      "initialPower": 54,
+      "aggressiveness": 0.86
+    },
+    {
+      "id": "rival_regulators",
+      "name": "施压派 · 国会监管与竞争对手",
+      "shortName": "监管/对手",
+      "color": "#f59e0b",
+      "isHidden": true,
+      "description": "参议院银行委、众议院情报委与 DOJ/SEC 追查芯片出口绕道与政治干预；同时自研 ASIC 与芯片对手趁机抢夺云大厂产能。",
+      "initialPower": 45,
+      "aggressiveness": 0.74
+    }
+  ],
+  "nodes": [
+    {
+      "id": "santa_clara_hq",
+      "name": "圣克拉拉飞船总部",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.25,
+      "y": 0.42,
+      "populationK": 320,
+      "initialFactionId": "founder_alliance",
+      "initialOrder": 76,
+      "initialShadow": 38,
+      "initialPanic": 28
+    },
+    {
+      "id": "cuda_rd",
+      "name": "CUDA 架构研发中心",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.15,
+      "y": 0.65,
+      "populationK": 140,
+      "initialFactionId": "founder_alliance",
+      "initialOrder": 82,
+      "initialShadow": 22,
+      "initialPanic": 20
+    },
+    {
+      "id": "board_room",
+      "name": "独立董事会治理中枢",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.44,
+      "y": 0.23,
+      "populationK": 45,
+      "initialFactionId": "board_governance",
+      "initialOrder": 84,
+      "initialShadow": 34,
+      "initialPanic": 24
+    },
+    {
+      "id": "wall_street",
+      "name": "纳斯达克交易大厅",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.72,
+      "y": 0.36,
+      "populationK": 680,
+      "initialFactionId": "short_sellers",
+      "initialOrder": 54,
+      "initialShadow": 66,
+      "initialPanic": 46
+    },
+    {
+      "id": "hedge_funds",
+      "name": "华尔街对冲基金与养老金",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.85,
+      "y": 0.56,
+      "populationK": 95,
+      "initialFactionId": "short_sellers",
+      "initialOrder": 44,
+      "initialShadow": 74,
+      "initialPanic": 36
+    },
+    {
+      "id": "capitol_hill",
+      "name": "华盛顿国会听证厅",
+      "kind": "military",
+      "landmark": "police_hq",
+      "x": 0.78,
+      "y": 0.17,
+      "populationK": 120,
+      "initialFactionId": "rival_regulators",
+      "initialOrder": 88,
+      "initialShadow": 52,
+      "initialPanic": 18
+    },
+    {
+      "id": "cloud_giants",
+      "name": "北美云大厂算力联盟",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.48,
+      "y": 0.52,
+      "populationK": 520,
+      "initialFactionId": "founder_alliance",
+      "initialOrder": 74,
+      "initialShadow": 36,
+      "initialPanic": 30
+    },
+    {
+      "id": "tsmc_fab",
+      "name": "台积电先进封装产线",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.54,
+      "y": 0.82,
+      "populationK": 260,
+      "initialFactionId": "board_governance",
+      "initialOrder": 86,
+      "initialShadow": 26,
+      "initialPanic": 16
+    },
+    {
+      "id": "sv_petition",
+      "name": "硅谷联署与舆论广场",
+      "kind": "residential",
+      "landmark": "housing",
+      "x": 0.34,
+      "y": 0.74,
+      "populationK": 410,
+      "initialFactionId": "founder_alliance",
+      "initialOrder": 72,
+      "initialShadow": 30,
+      "initialPanic": 32
+    },
+    {
+      "id": "rival_chips",
+      "name": "自研 ASIC 与竞争阵营",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.74,
+      "y": 0.76,
+      "populationK": 210,
+      "initialFactionId": "rival_regulators",
+      "initialOrder": 68,
+      "initialShadow": 58,
+      "initialPanic": 18
+    }
+  ],
+  "edges": [
+    {
+      "from": "santa_clara_hq",
+      "to": "cuda_rd",
+      "kind": "comms"
+    },
+    {
+      "from": "santa_clara_hq",
+      "to": "board_room",
+      "kind": "comms"
+    },
+    {
+      "from": "santa_clara_hq",
+      "to": "cloud_giants",
+      "kind": "highway"
+    },
+    {
+      "from": "santa_clara_hq",
+      "to": "sv_petition",
+      "kind": "transit"
+    },
+    {
+      "from": "cuda_rd",
+      "to": "sv_petition",
+      "kind": "transit"
+    },
+    {
+      "from": "cuda_rd",
+      "to": "tsmc_fab",
+      "kind": "sea"
+    },
+    {
+      "from": "board_room",
+      "to": "wall_street",
+      "kind": "comms"
+    },
+    {
+      "from": "board_room",
+      "to": "capitol_hill",
+      "kind": "comms"
+    },
+    {
+      "from": "board_room",
+      "to": "cloud_giants",
+      "kind": "comms"
+    },
+    {
+      "from": "wall_street",
+      "to": "capitol_hill",
+      "kind": "transit"
+    },
+    {
+      "from": "wall_street",
+      "to": "hedge_funds",
+      "kind": "transit"
+    },
+    {
+      "from": "wall_street",
+      "to": "cloud_giants",
+      "kind": "comms"
+    },
+    {
+      "from": "hedge_funds",
+      "to": "rival_chips",
+      "kind": "comms"
+    },
+    {
+      "from": "cloud_giants",
+      "to": "tsmc_fab",
+      "kind": "sea"
+    },
+    {
+      "from": "cloud_giants",
+      "to": "rival_chips",
+      "kind": "highway"
+    },
+    {
+      "from": "sv_petition",
+      "to": "tsmc_fab",
+      "kind": "highway"
+    },
+    {
+      "from": "tsmc_fab",
+      "to": "rival_chips",
+      "kind": "sea"
+    }
+  ],
+  "relics": [
+    {
+      "id": "board_seat_vote",
+      "name": "董事会全票表决筹码",
+      "shortCode": "表决",
+      "color": "#76b900",
+      "description": "决定在内部调查尚未结束时是否全票推翻合规红线、火速返聘黄仁勋的关键董事会票权。",
+      "initialFactionId": "board_governance",
+      "initialHolderName": "独立董事长阵营",
+      "initialNodeId": "board_room",
+      "powerBonus": 22,
+      "sideEffectMeterId": "return_momentum",
+      "sideEffectPerWeek": 1
+    },
+    {
+      "id": "rsu_shield",
+      "name": "2年期超短加速 RSU 池",
+      "shortCode": "期权",
+      "color": "#38bdf8",
+      "description": "打破硅谷4年归属惯例的2年期紧急留才股权包，叠加 $1158亿单季营收用于稳住核心研发军心。",
+      "initialFactionId": "founder_alliance",
+      "initialHolderName": "核心研发与高管",
+      "initialNodeId": "cuda_rd",
+      "powerBonus": 19,
+      "sideEffectMeterId": "supply_defection",
+      "sideEffectPerWeek": -0.5
+    },
+    {
+      "id": "short_put_wall",
+      "name": "百亿做空期权与传票弹药",
+      "shortCode": "空单",
+      "color": "#f43f5e",
+      "description": "华尔街空头看跌期权墙叠加国会两党听证与出口调查证据，持续放大市场“关键人物+合规”双重风险溢价。",
+      "initialFactionId": "short_sellers",
+      "initialHolderName": "华尔街空头联盟",
+      "initialNodeId": "wall_street",
+      "powerBonus": 24,
+      "sideEffectMeterId": "market_panic",
+      "sideEffectPerWeek": 1.1
+    }
+  ],
+  "meters": [
+    {
+      "id": "return_momentum",
+      "name": "返聘共识度",
+      "icon": "crown",
+      "description": "“Stand with Jensen”超18万联署、大客户与白宫稳盘游说共同推动黄仁勋稳固掌权的压强；满 100% 锁定单核回归线。",
+      "color": "#76b900",
+      "initial": 28,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(return_momentum + (power_founder_alliance * 0.088) + (relics_founder_alliance * 1.8) - (power_short_sellers * 0.018) - (power_board_governance * 0.01), 0, 100)"
+    },
+    {
+      "id": "market_panic",
+      "name": "华尔街抛售恐慌",
+      "icon": "flame",
+      "description": "关键人物离场、DOJ/SEC 审查与听证会口径震荡引发的纳斯达克抛售情绪；满 100% 触发万亿市值崩盘。",
+      "color": "#f43f5e",
+      "initial": 24,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(market_panic + (avg_panic * 0.036) + (power_short_sellers * 0.042) + (relics_short_sellers * 1.2) - (power_founder_alliance * 0.028), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "supply_defection",
+      "name": "大厂转单分流率",
+      "icon": "zap",
+      "description": "云巨头因治理不确定性与出口合规风险转向自研 ASIC 及对手 GPU 的进度；满 100% 瓦解 CUDA 单极霸权。",
+      "color": "#f59e0b",
+      "initial": 22,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(supply_defection + (power_rival_regulators * 0.064) + (avg_shadow * 0.044) + (relics_rival_regulators * 1.8) - (power_founder_alliance * 0.022), 0, 100)",
+      "warningThreshold": 72
+    },
+    {
+      "id": "regulatory_grip",
+      "name": "国会监管审查度",
+      "icon": "shield",
+      "description": "参议院银行委、众议院情报委与养老金机构对出口管制、政治干预与董事会独立性的联合施压；满 100% 进入强监管重构。",
+      "color": "#38bdf8",
+      "initial": 24,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(regulatory_grip + (power_board_governance * 0.056) + (power_rival_regulators * 0.038) + (relics_board_governance * 1.5) + (relic_transfers * 0.35) - (power_founder_alliance * 0.02), 0, 100)",
+      "warningThreshold": 72
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "stand_with_jensen_rally",
+      "title": "“Stand with Jensen”联署破20万",
+      "tag": "舆论逆转",
+      "description": "马斯克等硅谷领袖与数千名认证员工联名施压，白宫亦从国家 AI 竞争力角度释放稳盘信号。",
+      "butterflyPreview": "返聘共识度飙升 +24%，华尔街空头遭遇轧空反噬。",
+      "effects": {
+        "meterDelta": {
+          "return_momentum": 24,
+          "market_panic": -14
+        },
+        "factionPowerDelta": {
+          "founder_alliance": 14,
+          "short_sellers": -10
+        },
+        "targetNodeId": "sv_petition"
+      }
+    },
+    {
+      "id": "earnings_115b_rsu",
+      "title": "$1158亿单季财报 + 2年加速 RSU",
+      "tag": "基本面护盘",
+      "description": "临时 CEO Colette Kress 交出历史级单季业绩，并罕见推出2年期超短归属 RSU 锁定核心团队。",
+      "butterflyPreview": "华尔街恐慌缓解 -16%，大厂转单分流受阻 -14%。",
+      "effects": {
+        "meterDelta": {
+          "market_panic": -16,
+          "supply_defection": -14,
+          "return_momentum": 10
+        },
+        "factionPowerDelta": {
+          "board_governance": 10,
+          "founder_alliance": 8
+        },
+        "targetNodeId": "santa_clara_hq"
+      }
+    },
+    {
+      "id": "senate_subpoena",
+      "title": "国会两党公开听证与传票威胁",
+      "tag": "华盛顿重锤",
+      "description": "参议院银行委追问 Megaspeed 芯片出口绕道与政治干预，众议院情报委追加12月10日闭门机密听证。",
+      "butterflyPreview": "国会监管审查度 +24%，机构合规避险推高市场恐慌 +14%。",
+      "effects": {
+        "meterDelta": {
+          "regulatory_grip": 24,
+          "market_panic": 14
+        },
+        "factionPowerDelta": {
+          "rival_regulators": 14,
+          "founder_alliance": -8
+        },
+        "targetNodeId": "capitol_hill"
+      }
+    },
+    {
+      "id": "cloud_asic_shift",
+      "title": "云巨头加速去单一供应商化",
+      "tag": "供应链分流",
+      "description": "担忧长期出口禁令与管理层震荡，多家北美云大厂紧急扩大自研 ASIC 与台积电封装配额。",
+      "butterflyPreview": "大厂转单分流率 +22%，CUDA 生态溢价承压。",
+      "effects": {
+        "meterDelta": {
+          "supply_defection": 22,
+          "return_momentum": -10
+        },
+        "factionPowerDelta": {
+          "rival_regulators": 14
+        },
+        "targetNodeId": "cloud_giants"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "nv_keyman",
+      "conditionExpr": "market_panic >= 42",
+      "headline": "华尔街快讯：投行警示“关键人物+合规”双重风险，纳斯达克期权波动率急速拉升！",
+      "once": true
+    },
+    {
+      "id": "nv_petition",
+      "conditionExpr": "return_momentum >= 55",
+      "headline": "硅谷动态：“Stand with Jensen”联署突破18万，董事会独立调查立场出现明显松动。",
+      "once": true
+    },
+    {
+      "id": "nv_senate",
+      "conditionExpr": "regulatory_grip >= 55",
+      "headline": "华盛顿电讯：国会两党联合质询芯片出口流向与董事会独立性，多名参议员提出传票动议。",
+      "once": true
+    },
+    {
+      "id": "nv_tsmc",
+      "conditionExpr": "supply_defection >= 55",
+      "headline": "供应链情报：台积电先进封装配额出现客户重分配迹象，自研 ASIC 概念股逆势大涨。",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "lightning_return",
+      "title": "11日光速返聘 · 单核帝国重回航道",
+      "tone": "utopia",
+      "badge": "创始人回归线",
+      "conditionExpr": "return_momentum >= 100",
+      "epilogue": "面对超18万联署、$1158亿逆天基本面与白宫稳盘信号，董事会最终全票反转宣布黄仁勋复职，Colette Kress 回归全职 CFO。股价暴力反弹夹爆空头，但“单核依赖”与长期合规暗雷仍被留待下一次股东大会清算。"
+    },
+    {
+      "id": "trillion_crash",
+      "title": "万亿市值雪崩 · AI 资本寒冬",
+      "tone": "cataclysm",
+      "badge": "做空崩盘线",
+      "conditionExpr": "market_panic >= 100",
+      "epilogue": "关键人物危机叠加 DOJ/SEC 与国会听证连环冲击，引爆纳斯达克流动性踩踏。华尔街空头大获全胜，全球算力资本开支被迫大幅收缩，AI 产业周期提前跌入漫长估值寒冬。"
+    },
+    {
+      "id": "multipolar_chips",
+      "title": "CUDA 霸权松动 · 多极算力纪元",
+      "tone": "twist",
+      "badge": "生态分流线",
+      "conditionExpr": "supply_defection >= 100",
+      "epilogue": "管理层震荡与出口合规阴云彻底打消了云巨头对单一供应商的幻想。台积电先进封装产能被自研 ASIC 与竞争对手加速瓜分，硅谷正式告别英伟达一家独大的单极算力格局。"
+    },
+    {
+      "id": "governance_overhaul",
+      "title": "华盛顿铁腕 · 后单核强监管重构",
+      "tone": "dystopia",
+      "badge": "强监管重构线",
+      "conditionExpr": "regulatory_grip >= 100",
+      "epilogue": "在参众两院接力听证、联邦出口合规派驻与养老金股东的联合施压下，科技巨头“自我监管时代”彻底终结。英伟达被迫接受董事会全面改组与制度化去单核治理。"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "board_vs_founder",
+      "fromActor": "独立董事长 Harvey Jones & 董事会",
+      "fromFactionId": "board_governance",
+      "toActor": "黄仁勋 & 返聘联署派",
+      "toFactionId": "founder_alliance",
+      "kind": "leverage",
+      "label": "合规红线掣肘",
+      "description": "独立董事会最初坚持先完成内部行为规范调查，拒绝立即复职，但同时承受万亿市值与员工联署的双重压强。",
+      "flipConditionExpr": "return_momentum >= 56 && market_panic >= 34",
+      "flippedKind": "ally",
+      "flippedLabel": "全票倒戈返聘",
+      "flipHeadline": "董事会顶不住联署与市值震荡双重施压，内部立场反转并加速向“全票返聘”倾斜！",
+      "flipEffects": {
+        "meterDelta": {
+          "return_momentum": 14,
+          "market_panic": -10
+        },
+        "factionPowerDelta": {
+          "founder_alliance": 8,
+          "board_governance": -4
+        },
+        "targetNodeId": "board_room"
+      }
+    },
+    {
+      "id": "cloud_vs_nvidia",
+      "fromActor": "北美云大厂（微软/Meta/谷歌）",
+      "fromFactionId": "founder_alliance",
+      "toActor": "自研 ASIC 与竞争阵营",
+      "toFactionId": "rival_regulators",
+      "kind": "dependent",
+      "label": "算力高度绑定英伟达",
+      "description": "北美云巨头短期高度依赖 CUDA 与机柜交付，但一旦治理危机或出口审查拉长，采购委员会将迅速启动 B 计划。",
+      "flipConditionExpr": "regulatory_grip >= 64 || supply_defection >= 58",
+      "flippedKind": "rival",
+      "flippedLabel": "去单核化转单",
+      "flipHeadline": "担忧长期出口禁令与治理震荡，北美云大厂正式启动“去单一供应商”策略，加码自研 ASIC！",
+      "flipEffects": {
+        "meterDelta": {
+          "supply_defection": 14,
+          "return_momentum": -6
+        },
+        "factionPowerDelta": {
+          "rival_regulators": 8,
+          "founder_alliance": -5
+        },
+        "targetNodeId": "cloud_giants"
+      }
+    },
+    {
+      "id": "pensions_vs_board",
+      "fromActor": "多州公共养老基金 & 机构股东",
+      "fromFactionId": "short_sellers",
+      "toActor": "独立董事会治理中枢",
+      "toFactionId": "board_governance",
+      "kind": "swing",
+      "label": "观望治理独立性",
+      "description": "机构长线资金最初在等待董事会给出令人信服的合规调查，但若政治干预或草率返聘坐实，将发起股东问责。",
+      "flipConditionExpr": "regulatory_grip >= 62",
+      "flippedKind": "rival",
+      "flippedLabel": "公开问责董事会",
+      "flipHeadline": "多州主计长与公共养老基金公开炮轰董事会监管失职，机构治理问责全面爆发！",
+      "flipEffects": {
+        "meterDelta": {
+          "regulatory_grip": 10,
+          "market_panic": 8
+        },
+        "factionPowerDelta": {
+          "rival_regulators": 6,
+          "board_governance": -6
+        },
+        "targetNodeId": "hedge_funds"
+      }
+    },
+    {
+      "id": "kress_vs_rd",
+      "fromActor": "临时 CEO Colette Kress",
+      "fromFactionId": "board_governance",
+      "toActor": "CUDA 核心研发团队",
+      "toFactionId": "founder_alliance",
+      "kind": "ally",
+      "label": "财报与2年RSU稳心",
+      "description": "Colette Kress 凭借 $1158亿创纪录财报与打破行业惯例的 2 年加速 RSU 稳住了研发军心，但高度依赖股价底线。",
+      "flipConditionExpr": "market_panic >= 66",
+      "flippedKind": "swing",
+      "flippedLabel": "期权跌破留才线",
+      "flipHeadline": "纳斯达克深跌击穿加速 RSU 预期收益，核心研发团队出现被竞争对手高薪挖角的动摇迹象！",
+      "flipEffects": {
+        "meterDelta": {
+          "supply_defection": 10,
+          "market_panic": 6
+        },
+        "factionPowerDelta": {
+          "founder_alliance": -6,
+          "rival_regulators": 6
+        },
+        "targetNodeId": "cuda_rd"
+      }
+    },
+    {
+      "id": "congress_vs_shorts",
+      "fromActor": "参议院银行委 & 众议院情报委",
+      "fromFactionId": "rival_regulators",
+      "toActor": "华尔街空头联盟",
+      "toFactionId": "short_sellers",
+      "kind": "leverage",
+      "label": "平行施压",
+      "description": "国会两党追查 Megaspeed 芯片出口绕道与政治游说，客观上为华尔街做空资金制造了持续的政策波动率窗口。",
+      "flipConditionExpr": "regulatory_grip >= 54",
+      "flippedKind": "ally",
+      "flippedLabel": "听证弹药共振做空",
+      "flipHeadline": "国会两党强硬听证与传票威胁引爆市场避险情绪，华尔街空头顺势加码看跌期权墙！",
+      "flipEffects": {
+        "meterDelta": {
+          "market_panic": 11,
+          "regulatory_grip": 6
+        },
+        "factionPowerDelta": {
+          "short_sellers": 8
+        },
+        "targetNodeId": "capitol_hill"
+      }
+    },
+    {
+      "id": "tsmc_vs_rivals",
+      "fromActor": "台积电先进封装产线",
+      "fromFactionId": "board_governance",
+      "toActor": "自研 ASIC 与竞争阵营",
+      "toFactionId": "rival_regulators",
+      "kind": "swing",
+      "label": "产能优先保英伟达",
+      "description": "台积电 CoWoS 先进封装产线长期优先保障英伟达，但在大客户分散下单的压力下随时可能调整明年的产能配比。",
+      "flipConditionExpr": "supply_defection >= 60",
+      "flippedKind": "ally",
+      "flippedLabel": "封装产能重分配",
+      "flipHeadline": "台积电先进封装产线确认重新平衡客户配额，自研 ASIC 与对手阵营拿到关键增量产能！",
+      "flipEffects": {
+        "meterDelta": {
+          "supply_defection": 12
+        },
+        "factionPowerDelta": {
+          "rival_regulators": 8,
+          "founder_alliance": -5
+        },
+        "targetNodeId": "tsmc_fab"
+      }
+    }
+  ],
+  "realityTimeline": [
+    {
+      "day": 1,
+      "dateLabel": "2026年11月12日",
+      "title": "突发辞职与临时接棒",
+      "summary": "黄仁勋因个人行为规范违纪（涉及内部高管及新加坡客户 Megaspeed 前高管关联风波）辞去总裁、CEO 及董事；CFO Colette Kress 任临时 CEO，Harvey C. Jones 出任史上首位独立董事长。",
+      "status": "occurred",
+      "sourceNote": "Nvidia 官方公告 / TechCrunch",
+      "realityMetrics": {
+        "return_momentum": 25,
+        "market_panic": 58,
+        "supply_defection": 24,
+        "regulatory_grip": 32
+      }
+    },
+    {
+      "day": 4,
+      "dateLabel": "2026年11月15日",
+      "title": "“Stand with Jensen”联署破18万",
+      "summary": "硅谷与英伟达内部爆发强烈反弹，马斯克及数千名认证员工/股东签署公开信，呼吁董事会在独立调查期间先恢复黄仁勋职务以稳住万亿市值。",
+      "status": "occurred",
+      "sourceNote": "Business Times / StandWithJensen",
+      "realityMetrics": {
+        "return_momentum": 56,
+        "market_panic": 52,
+        "supply_defection": 28,
+        "regulatory_grip": 38
+      }
+    },
+    {
+      "day": 8,
+      "dateLabel": "2026年11月19日",
+      "title": "$1158亿逆天财报 × 2年加速 RSU × DOJ/SEC审查",
+      "summary": "Colette Kress 主持全员大会并交出创纪录的 $115.8B 单季营收，同时祭出打破硅谷4年惯例的“2年期加速 RSU”防止研发人才流失；但 DOJ、SEC 与州级机构同日升级调查。",
+      "status": "occurred",
+      "sourceNote": "Forbes / TradingView",
+      "realityMetrics": {
+        "return_momentum": 68,
+        "market_panic": 44,
+        "supply_defection": 30,
+        "regulatory_grip": 54
+      }
+    },
+    {
+      "day": 12,
+      "dateLabel": "2026年11月23日",
+      "title": "11日光速全票返聘",
+      "summary": "在员工、产业伙伴及美国政府高层（含白宫稳盘关切）的多重压力下，董事会全票反转恢复黄仁勋 CEO 与董事职务，Colette Kress 平稳回归全职 CFO，引发市场剧烈反转。",
+      "status": "occurred",
+      "sourceNote": "Nvidia 官方声明 / ESG Dive",
+      "realityMetrics": {
+        "return_momentum": 92,
+        "market_panic": 30,
+        "supply_defection": 26,
+        "regulatory_grip": 62
+      }
+    },
+    {
+      "day": 22,
+      "dateLabel": "2026年12月3日",
+      "title": "参议院银行委员会公开听证遭两党炮轰",
+      "summary": "黄仁勋出席《保护美国AI优势》听证会，承认系主动请辞；但两党参议员就芯片出口绕道、过往证词矛盾及“政治干预董事会独立性”展开猛烈质询，多人扬言向董事会发传票。",
+      "status": "occurred",
+      "sourceNote": "CNA / PBS / Guardian",
+      "realityMetrics": {
+        "return_momentum": 74,
+        "market_panic": 54,
+        "supply_defection": 38,
+        "regulatory_grip": 84
+      }
+    },
+    {
+      "day": 24,
+      "dateLabel": "2026年12月5日（今日）",
+      "title": "养老金股东发难与治理余震",
+      "summary": "多州养老金与机构投资者公开质疑董事会在调查未结时草率返聘，公司股价持续承受监管溢价折价，“科技巨头自我监管时代终结”成为华尔街共识。",
+      "status": "occurred",
+      "sourceNote": "Straits Times / CBS News",
+      "realityMetrics": {
+        "return_momentum": 68,
+        "market_panic": 58,
+        "supply_defection": 42,
+        "regulatory_grip": 88
+      }
+    },
+    {
+      "day": 29,
+      "dateLabel": "2026年12月10日（即将发生）",
+      "title": "众议院情报委员会闭门机密听证会",
+      "summary": "黄仁勋将在数周内第三次赴国会山出席闭门机密听证，随后商务部长 Howard Lutnick 也将作证——现实世界线的下一道分叉口正在逼近。",
+      "status": "upcoming",
+      "sourceNote": "Business Times / Time",
+      "realityMetrics": {
+        "return_momentum": 62,
+        "market_panic": 64,
+        "supply_defection": 46,
+        "regulatory_grip": 94
+      }
+    }
+  ],
+  "buildGuide": [
+    {
+      "stepNumber": 1,
+      "title": "锁定冲突原点与真实日期锚点",
+      "concept": "先定义“第 1 天发生了什么不可逆的导火索”，再把现实日历精准对齐到仿真时钟。",
+      "whyItMatters": "如果没有精确的时间锚点，推演就只是架空游戏；一旦将 startDay 锚定在 2026年11月12日，推演的每一天都能和真实新闻、财报日、听证日逐日对照。",
+      "realWorldMapping": "英伟达事件中，Day 1 = 11月12日辞职公告，Day 12 = 11月23日返聘反转，Day 22 = 12月3日参议院听证，Day 29 = 12月10日众议院闭门听证。",
+      "configKey": "meta"
+    },
+    {
+      "stepNumber": 2,
+      "title": "拆解 4 个彼此牵制的利益阵营",
+      "concept": "任何大型财经/治理危机都不是“好人打坏人”，而是 3~4 股目标正交的力量互相拉扯。",
+      "whyItMatters": "只有存在多方目标正交的博弈方（稳盘守方与施压挑战方并存），随机种子扰动才会自然涌现出“两败俱伤”“第三方渔翁得利”等反直觉演化。",
+      "realWorldMapping": "拆为：返聘派（员工联署+硅谷盟友）、董事会（Colette Kress+独立董事）、华尔街空头（放大关键人物风险）、监管/对手（国会两党+自研芯片阵营）。",
+      "configKey": "factions"
+    },
+    {
+      "stepNumber": 3,
+      "title": "搭建 10 个核心拓扑节点与传导链路",
+      "concept": "把抽象的商业新闻映射到空间网络：情绪、资金与订单会沿着“边（Edge）”在节点间传染。",
+      "whyItMatters": "当华盛顿听证厅出现高压审查时，冲击会沿通信链传导至纳斯达克交易大厅和独立董事会，再进一步波及北美云大厂和台积电先进封装产线。",
+      "realWorldMapping": "10 个节点覆盖硅谷总部/CUDA研发、独立董事会、华尔街交易厅/对冲基金、国会听证厅、云大厂、台积电封装产线与自研 ASIC 阵营。",
+      "configKey": "nodes"
+    },
+    {
+      "stepNumber": 4,
+      "title": "提炼 3 枚决定胜负的“核心筹码（Relics）”",
+      "concept": "找出事件中最值钱、最稀缺且会在阵营间易手的 3 个杠杆资源，并赋予它持续副作用。",
+      "whyItMatters": "筹码会在节点间移动并触发冲突，一旦易手（如表决权倒向返聘派，或空单弹药打穿防线），就会成为整条世界线的关键拐点。",
+      "realWorldMapping": "[表决] 董事会全票表决筹码、[期权] 2年期超短加速 RSU 稳心包、[空单] 百亿做空期权与国会传票弹药。",
+      "configKey": "relics"
+    },
+    {
+      "stepNumber": 5,
+      "title": "编写 4 条可审计的因果指标方程",
+      "concept": "拒绝黑箱随机！用人类和 AI 都能直接读懂的纯数学公式，表达各阵营势力如何驱动 4 条核心进度条。",
+      "whyItMatters": "开源透明的公式（零 eval 安全 AST 引擎执行）让金融研究者、开发者和观众都能一眼验证假设是否合理，并随时修改公式做反事实实验。",
+      "realWorldMapping": "返聘共识度、华尔街抛售恐慌、大厂转单分流率、国会监管审查度 4 条指标动态赛跑，谁先触顶 100% 即锁定对应历史终局。",
+      "configKey": "meters"
+    },
+    {
+      "stepNumber": 6,
+      "title": "设定 4 条分叉终局 + 蒙特卡洛压力测试",
+      "concept": "单次推演只是“一个故事”，跑 50 组随机 Seed 的概率分布才是“现实推演实验室”。",
+      "whyItMatters": "通过对比“现实已走出的轨迹”与“大量随机样本的概率分布”，我们可以直观检验：现实里的 11 日光速返聘究竟是大概率必然，还是小概率黑天鹅？",
+      "realWorldMapping": "对应 4 条分叉结局：创始人回归线、做空崩盘线、生态分流线、强监管重构线；下方可一键跑 50 次平行世界线分布并对照现实。",
+      "configKey": "endings"
+    }
+  ],
+  "ledger": {
+    "title": "英伟达市值折价与治理压强守恒账本",
+    "summary": "用联署规模、市值回撤与监管压强三个可核验物理量逐日核算关键人物博弈天平。",
+    "stocks": [
+      {
+        "id": "petition_support_k",
+        "name": "产业与员工联署规模",
+        "unit": "万人",
+        "initial": 6,
+        "min": 0,
+        "max": 40,
+        "dailyDeltaExpr": "0.85 + return_momentum * 0.022 - regulatory_grip * 0.01 + seed_noise * 0.35",
+        "formulaNote": "每日联署增长并在 Day 5 声援浪潮阶跃至 18 万人红线附近",
+        "threshold": 18,
+        "thresholdDirection": "above",
+        "color": "#22c55e"
+      },
+      {
+        "id": "market_cap_drawdown",
+        "name": "关键人物风险市值折价",
+        "unit": "亿美元",
+        "initial": 1400,
+        "min": 0,
+        "max": 8500,
+        "dailyDeltaExpr": "(market_panic * 1.4 + regulatory_grip * 0.6 - return_momentum * 1.15) * 1.8 + seed_noise * 35",
+        "formulaNote": "每日市值折价增减 = (华尔街恐慌 + 监管压制 - 返聘预期) × 市值弹性",
+        "threshold": 4500,
+        "thresholdDirection": "above",
+        "color": "#ff3b30"
+      },
+      {
+        "id": "compliance_pressure",
+        "name": "国会与监管审查压强",
+        "unit": "分",
+        "initial": 34,
+        "min": 0,
+        "max": 100,
+        "dailyDeltaExpr": "(regulatory_grip - 40) * 0.14 + supply_defection * 0.05 + seed_noise * 0.8",
+        "formulaNote": "参议院听证、出口审查与养老金追责的累积制度压强",
+        "threshold": 75,
+        "thresholdDirection": "above",
+        "color": "#eab308"
+      }
+    ],
+    "derived": [
+      {
+        "id": "stabilize_net_gap",
+        "name": "稳盘净压强差",
+        "unit": "分",
+        "expr": "round((petition_support_k * 1.8 + return_momentum * 0.45) - (compliance_pressure * 0.65 + market_panic * 0.25))",
+        "formulaNote": "稳盘诉求总压强 − (合规审查阻力 + 市场恐慌折价)"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "nvda_day5_petition_wave",
+        "label": "11月16日硅谷声援潮·联署跃升",
+        "conditionExpr": "day >= 5",
+        "once": true,
+        "headline": "员工与产业界发起“Stand with Jensen”联合公开信，单日联署跃升 +7 万人直逼 18 万红线！",
+        "effects": {
+          "stockDelta": { "petition_support_k": 7 },
+          "meterDelta": { "return_momentum": 6 }
+        }
+      },
+      {
+        "id": "nv_petition_180k",
+        "label": "联署突破 18 万人里程碑",
+        "conditionExpr": "petition_support_k >= 18",
+        "once": true,
+        "headline": "“Stand with Jensen” 全球员工与产业界联署突破 18 万人，董事会承受巨大稳盘压力！",
+        "effects": {
+          "meterDelta": { "return_momentum": 6 }
+        }
+      },
+      {
+        "id": "nv_drawdown_450b",
+        "label": "市值折价突破 4500 亿美元红线",
+        "conditionExpr": "market_cap_drawdown >= 4500",
+        "once": true,
+        "headline": "关键人物风险折价突破 4500 亿美元红线，机构股东要求董事会立即给出明确交代！",
+        "effects": {
+          "meterDelta": { "market_panic": 5, "return_momentum": 4 }
+        }
+      }
+    ]
+  },
+  "nodeKindLabels": {
+    "hq": { "label": "公司治理中枢", "tip": "董事会与核心高管决策中心，直接决定返聘表决与治理路线。" },
+    "hub": { "label": "资本与算力枢纽", "tip": "华尔街定价与全球 AI 算力订单交汇点，局部事件将引发万亿级市值震荡。" },
+    "residential": { "label": "员工与开发者生态", "tip": "内部工程师士气与 CUDA 全球开发者社区的共识聚集区。" },
+    "industrial": { "label": "芯片供应链与云客户", "tip": "先进制程代工与四大云巨头采购构成的实体护城河底座。" },
+    "secret": { "label": "资本博弈与调查焦点", "tip": "做空基金、关联合规风波与闭门游说的高杠杆变量策源地。" },
+    "military": { "label": "国会与监管听证支点", "tip": "参议院听证会、DOJ/SEC 审查与出口管制构成的强力制度约束点。" }
+  }
+}

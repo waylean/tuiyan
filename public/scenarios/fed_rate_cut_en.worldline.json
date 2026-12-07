@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "fed_rate_cut_en",
+    "name": "The Fed's Knife-Edge: Rate Cut vs. Sticky Inflation",
+    "subtitle": "Central bank credibility collides with sticky services inflation, bond vigilantes, and cooling payrolls",
+    "eraLabel": "2026 · Macro Policy Counterfactual",
+    "startYear": 2026,
+    "startMonth": 2,
+    "startDay": 1,
+    "stageType": "metro",
+    "themeAccent": "#f59e0b",
+    "surfaceLabel": "Policy Credibility & Real Economy",
+    "shadowLabel": "Inflation & Yield Stress",
+    "introRevealLines": [
+      "Core inflation remains stubbornly above the 2% target while hiring cools and commercial real estate refinancing walls loom.",
+      "Cut too soon, and bond vigilantes push 10Y yields higher on 1970s-style inflation rebound fears; hold too long, and labor cracks into recession.",
+      "Simulate how macro shocks tilt the odds between Soft Landing, Stagflation, Emergency Cuts, and a Bond Tantrum."
+    ],
+    "hookHeadline": "Cut early and risk an inflation rebound, or hold rates high until something breaks?",
+    "quickFacts": [
+      {
+        "tag": "Core PCE 2.9%",
+        "title": "Sticky Services Inflation",
+        "detail": "Shelter and services inflation resist falling smoothly to the 2.0% target"
+      },
+      {
+        "tag": "FOMC Split",
+        "title": "Hawks vs. Doves Deadlock",
+        "detail": "Policy committee divided between labor cooling and inflation credibility",
+        "highlight": true
+      },
+      {
+        "tag": "Bond Market",
+        "title": "10Y Yield Vigilantes",
+        "detail": "Long-end Treasury yields react violently to fiscal deficits and premature easing"
+      }
+    ],
+    "narratorStyle": "Macroeconomic policy wire focused on FOMC dot plots, core PCE, 10Y Treasury yields, and labor market fragility",
+    "seed": 20260201
+  },
+  "visual": {
+    "terrainPreset": "strategic_grid",
+    "surfaceSwarm": "traffic",
+    "shadowSwarm": "probes",
+    "clashFx": "orbital_strike",
+    "corruptFx": "window_corrupt",
+    "shadowHeatColor": "#f43f5e"
+  },
+  "balance": {
+    "leftLabel": "Soft Landing & Disinflation",
+    "rightLabel": "Stagflation & Yield Shock",
+    "leftColor": "#22c55e",
+    "rightColor": "#f43f5e",
+    "ratioExpr": "clamp((stagflation * 0.42 + hard_landing * 0.38 + bond_tantrum * 0.25) - (soft_landing * 0.5), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "fed_doves",
+      "name": "Fed Doves & Growth Coalition",
+      "shortName": "Fed Doves",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "Policymakers and equity markets pushing for proactive rate cuts to protect employment and housing affordability.",
+      "initialPower": 50,
+      "aggressiveness": 0.56
+    },
+    {
+      "id": "fed_hawks",
+      "name": "Fed Hawks & Inflation Fighters",
+      "shortName": "Fed Hawks",
+      "color": "#22c55e",
+      "isHidden": false,
+      "description": "Central bankers determined to protect long-term inflation credibility and prevent a 1970s stop-and-go policy mistake.",
+      "initialPower": 54,
+      "aggressiveness": 0.62
+    },
+    {
+      "id": "bond_vigilantes",
+      "name": "Bond Vigilantes & Macro Funds",
+      "shortName": "Bond Vigilantes",
+      "color": "#f43f5e",
+      "isHidden": true,
+      "description": "Sovereign bond traders repricing term premiums whenever fiscal deficits or premature rate cuts threaten price stability.",
+      "initialPower": 56,
+      "aggressiveness": 0.8
+    },
+    {
+      "id": "labor_stress",
+      "name": "Credit & Labor Fragility",
+      "shortName": "Credit Stress",
+      "color": "#f59e0b",
+      "isHidden": true,
+      "description": "Leveraged borrowers, commercial real estate debt walls, and small businesses feeling the lag of restrictive rates.",
+      "initialPower": 48,
+      "aggressiveness": 0.72
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fomc_dc",
+      "name": "FOMC Eccles Building",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.26,
+      "y": 0.34,
+      "populationK": 300,
+      "initialFactionId": "fed_hawks",
+      "initialOrder": 74,
+      "initialShadow": 40,
+      "initialPanic": 32
+    },
+    {
+      "id": "treasury_market",
+      "name": "10Y Treasury Bond Desk",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.56,
+      "y": 0.28,
+      "populationK": 620,
+      "initialFactionId": "bond_vigilantes",
+      "initialOrder": 56,
+      "initialShadow": 58,
+      "initialPanic": 48
+    },
+    {
+      "id": "wall_st_equities",
+      "name": "Equity & Tech Multiples",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.78,
+      "y": 0.44,
+      "populationK": 540,
+      "initialFactionId": "fed_doves",
+      "initialOrder": 60,
+      "initialShadow": 50,
+      "initialPanic": 44
+    },
+    {
+      "id": "cpi_basket",
+      "name": "Services & Shelter CPI",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.44,
+      "y": 0.56,
+      "populationK": 480,
+      "initialFactionId": "bond_vigilantes",
+      "initialOrder": 50,
+      "initialShadow": 60,
+      "initialPanic": 46
+    },
+    {
+      "id": "labor_market",
+      "name": "Payrolls & Consumer Spend",
+      "kind": "residential",
+      "landmark": "housing",
+      "x": 0.24,
+      "y": 0.72,
+      "populationK": 680,
+      "initialFactionId": "fed_doves",
+      "initialOrder": 62,
+      "initialShadow": 46,
+      "initialPanic": 38
+    },
+    {
+      "id": "cre_credit",
+      "name": "CRE & Regional Credit Wall",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.68,
+      "y": 0.76,
+      "populationK": 410,
+      "initialFactionId": "labor_stress",
+      "initialOrder": 46,
+      "initialShadow": 62,
+      "initialPanic": 52
+    }
+  ],
+  "edges": [
+    { "from": "fomc_dc", "to": "treasury_market", "kind": "comms" },
+    { "from": "fomc_dc", "to": "cpi_basket", "kind": "comms" },
+    { "from": "fomc_dc", "to": "labor_market", "kind": "transit" },
+    { "from": "treasury_market", "to": "wall_st_equities", "kind": "highway" },
+    { "from": "treasury_market", "to": "cre_credit", "kind": "comms" },
+    { "from": "cpi_basket", "to": "labor_market", "kind": "highway" },
+    { "from": "cpi_basket", "to": "treasury_market", "kind": "comms" },
+    { "from": "wall_st_equities", "to": "cre_credit", "kind": "transit" },
+    { "from": "labor_market", "to": "cre_credit", "kind": "sea" }
+  ],
+  "relics": [
+    {
+      "id": "dot_plot",
+      "name": "FOMC Rate Path Dot Plot",
+      "shortCode": "FOMC",
+      "color": "#38bdf8",
+      "description": "Forward guidance anchoring market expectations for 25bp/50bp cuts or an extended rate pause.",
+      "initialFactionId": "fed_hawks",
+      "initialHolderName": "FOMC Chair",
+      "initialNodeId": "fomc_dc",
+      "powerBonus": 22,
+      "sideEffectMeterId": "soft_landing",
+      "sideEffectPerWeek": 0.6
+    },
+    {
+      "id": "ten_year_yield",
+      "name": "10-Year Treasury Benchmark",
+      "shortCode": "10Y",
+      "color": "#f43f5e",
+      "description": "Global discount rate for mortgages, corporate debt, and tech valuations; spikes above 5% tighten conditions fast.",
+      "initialFactionId": "bond_vigilantes",
+      "initialHolderName": "Primary Dealers",
+      "initialNodeId": "treasury_market",
+      "powerBonus": 20,
+      "sideEffectMeterId": "bond_tantrum",
+      "sideEffectPerWeek": 0.7
+    },
+    {
+      "id": "payrolls_print",
+      "name": "Monthly Non-Farm Payrolls",
+      "shortCode": "NFP",
+      "color": "#22c55e",
+      "description": "The decisive indicator telling the Fed whether the labor market is gliding softly or tipping into recession.",
+      "initialFactionId": "fed_doves",
+      "initialHolderName": "Labor Data Desk",
+      "initialNodeId": "labor_market",
+      "powerBonus": 18,
+      "sideEffectMeterId": "hard_landing",
+      "sideEffectPerWeek": 0.5
+    }
+  ],
+  "meters": [
+    {
+      "id": "soft_landing",
+      "name": "Soft Landing Convergence",
+      "icon": "shield",
+      "description": "Inflation drifts gently toward 2% while unemployment stays anchored near 4%.",
+      "color": "#22c55e",
+      "initial": 28,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(soft_landing + (power_fed_hawks * 0.044) + (power_fed_doves * 0.042) + (avg_order * 0.025) - (avg_panic * 0.04), 0, 100)"
+    },
+    {
+      "id": "stagflation",
+      "name": "Sticky Stagflation Risk",
+      "icon": "flame",
+      "description": "Core inflation re-accelerates while real growth stalls, trapping the Fed with no clean cut path.",
+      "color": "#f59e0b",
+      "initial": 26,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(stagflation + (power_bond_vigilantes * 0.052) + (avg_shadow * 0.036) - (power_fed_hawks * 0.026), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "hard_landing",
+      "name": "Recession & Emergency Cuts",
+      "icon": "zap",
+      "description": "Lagged rate pressure triggers layoffs and credit defaults, forcing rapid 50bp emergency cuts.",
+      "color": "#f43f5e",
+      "initial": 24,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(hard_landing + (power_labor_stress * 0.062) + (avg_panic * 0.032) - (power_fed_doves * 0.026), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "bond_tantrum",
+      "name": "Bond Vigilante Tantrum",
+      "icon": "radio",
+      "description": "Long-end yields surge past 5.2% on deficit and inflation fears even as the Fed tries to ease.",
+      "color": "#a855f7",
+      "initial": 22,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(bond_tantrum + (power_bond_vigilantes * 0.056) - (power_fed_hawks * 0.03), 0, 100)",
+      "warningThreshold": 72
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "hot_cpi_surprise",
+      "title": "Hot Core CPI Print (+0.4% MoM Surprise)",
+      "tag": "Inflation Shock",
+      "description": "Services and shelter inflation surprise sharply to the upside, knocking rate cuts off the table.",
+      "butterflyPreview": "Stagflation +24%, Bond Tantrum +16%, Soft Landing -16%.",
+      "effects": {
+        "meterDelta": { "stagflation": 24, "bond_tantrum": 16, "soft_landing": -16 },
+        "stockDelta": { "core_pce_pct": 0.45, "yield_10y_pct": 0.35 },
+        "factionPowerDelta": { "bond_vigilantes": 14, "fed_doves": -12 },
+        "targetNodeId": "cpi_basket"
+      }
+    },
+    {
+      "id": "payrolls_miss",
+      "title": "Payrolls Drop Below 50K & Sahm Rule Fires",
+      "tag": "Labor Shock",
+      "description": "Monthly jobs growth stalls abruptly and unemployment jumps 0.3%, triggering recession alarms.",
+      "butterflyPreview": "Hard Landing +26%, Soft Landing -14%, Fed Doves Power +12.",
+      "effects": {
+        "meterDelta": { "hard_landing": 26, "soft_landing": -14, "stagflation": -8 },
+        "stockDelta": { "unemployment_pct": 0.45 },
+        "factionPowerDelta": { "labor_stress": 14, "fed_doves": 10 },
+        "targetNodeId": "labor_market"
+      }
+    },
+    {
+      "id": "cool_pce_print",
+      "title": "Core PCE Drops to 2.2% on Shelter Relief",
+      "tag": "Disinflation",
+      "description": "Rental and services disinflation finally hits official data cleanly, giving the FOMC room for measured cuts.",
+      "butterflyPreview": "Soft Landing +26%, Stagflation -18%, 10Y Yield eases -0.3%.",
+      "effects": {
+        "meterDelta": { "soft_landing": 26, "stagflation": -18, "bond_tantrum": -12 },
+        "stockDelta": { "core_pce_pct": -0.45, "yield_10y_pct": -0.3 },
+        "factionPowerDelta": { "fed_doves": 10, "fed_hawks": 6, "bond_vigilantes": -10 },
+        "targetNodeId": "fomc_dc"
+      }
+    },
+    {
+      "id": "treasury_auction_tail",
+      "title": "30-Year Treasury Auction Tails Badly",
+      "tag": "Fiscal Shock",
+      "description": "Weak foreign demand at a major Treasury auction sends long-end yields surging past 5.1%.",
+      "butterflyPreview": "Bond Tantrum +26%, Credit Stress +10, 10Y Yield +0.42%.",
+      "effects": {
+        "meterDelta": { "bond_tantrum": 26, "hard_landing": 10, "soft_landing": -12 },
+        "stockDelta": { "yield_10y_pct": 0.42 },
+        "factionPowerDelta": { "bond_vigilantes": 15, "labor_stress": 8 },
+        "targetNodeId": "treasury_market"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "yield_5pct_alert",
+      "conditionExpr": "yield_10y_pct >= 5.0",
+      "headline": "10-Year Treasury yield breaches 5.0%, pressuring tech multiples and mortgage refinancing!",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending_soft_landing",
+      "title": "Immaculate Soft Landing Achieved",
+      "tone": "utopia",
+      "badge": "Soft Landing",
+      "conditionExpr": "soft_landing >= 100",
+      "epilogue": "Core inflation glides back toward 2.1% without breaking the labor market, allowing orderly 25bp cuts."
+    },
+    {
+      "id": "ending_stagflation",
+      "title": "Higher-for-Longer Stagflation Trap",
+      "tone": "twist",
+      "badge": "Stagflation",
+      "conditionExpr": "stagflation >= 100",
+      "epilogue": "Sticky inflation above 3.2% forces the Fed to hold rates painfully high while growth grinds near zero."
+    },
+    {
+      "id": "ending_hard_landing",
+      "title": "Credit Crack & 50bp Emergency Cuts",
+      "tone": "cataclysm",
+      "badge": "Hard Landing",
+      "conditionExpr": "hard_landing >= 100",
+      "epilogue": "CRE defaults and rising unemployment force an abrupt Fed pivot into emergency easing."
+    },
+    {
+      "id": "ending_bond_tantrum",
+      "title": "Bond Vigilante Yield Revolt",
+      "tone": "dystopia",
+      "badge": "Bond Tantrum",
+      "conditionExpr": "bond_tantrum >= 100",
+      "epilogue": "Long-term Treasury yields surge past 5.3% despite dovish rhetoric, tightening financial conditions independently of the Fed."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "doves_hawks_consensus",
+      "fromActor": "Fed Doves",
+      "fromFactionId": "fed_doves",
+      "toActor": "Fed Hawks",
+      "toFactionId": "fed_hawks",
+      "kind": "ally",
+      "label": "Data-Dependent Consensus",
+      "description": "Committee members maintain unified public guidance around data dependence.",
+      "flipConditionExpr": "stagflation >= 62",
+      "flippedKind": "rival",
+      "flippedLabel": "Public FOMC Dissent",
+      "flipHeadline": "Rare multi-governor FOMC dissent breaks open over whether to pause or hike again!",
+      "flipEffects": {
+        "meterDelta": { "bond_tantrum": 12, "stagflation": 8 },
+        "factionPowerDelta": { "bond_vigilantes": 8 },
+        "targetNodeId": "fomc_dc"
+      }
+    }
+  ],
+  "ledger": {
+    "title": "Macro Rate & Inflation Conservation Ledger",
+    "summary": "Tracks Core PCE inflation, unemployment rate, and 10Y Treasury yield via transparent daily AST step updates.",
+    "stocks": [
+      {
+        "id": "core_pce_pct",
+        "name": "Core PCE Inflation",
+        "unit": "%",
+        "initial": 2.9,
+        "min": 1.2,
+        "max": 6.5,
+        "dailyDeltaExpr": "((stagflation - soft_landing) * 0.0006 + seed_noise * 0.02)",
+        "formulaNote": "Drifts up on stagflation pressure and eases under disinflationary soft landing",
+        "threshold": 3.4,
+        "thresholdDirection": "above",
+        "color": "#f59e0b"
+      },
+      {
+        "id": "unemployment_pct",
+        "name": "US Unemployment Rate",
+        "unit": "%",
+        "initial": 4.1,
+        "min": 3.2,
+        "max": 8.5,
+        "dailyDeltaExpr": "((hard_landing - soft_landing) * 0.0007 + seed_noise * 0.02)",
+        "formulaNote": "Rises as credit stress and restrictive rates bite into hiring",
+        "threshold": 4.8,
+        "thresholdDirection": "above",
+        "color": "#f43f5e"
+      },
+      {
+        "id": "yield_10y_pct",
+        "name": "10Y Treasury Yield",
+        "unit": "%",
+        "initial": 4.45,
+        "min": 2.5,
+        "max": 6.8,
+        "dailyDeltaExpr": "((bond_tantrum + stagflation * 0.5 - hard_landing * 0.8 - soft_landing * 0.5) * 0.0007 + seed_noise * 0.025)",
+        "formulaNote": "Climbs on vigilante tantrums and inflation; falls on recession flight-to-safety",
+        "threshold": 5.0,
+        "thresholdDirection": "above",
+        "color": "#a855f7"
+      }
+    ],
+    "derived": [
+      {
+        "id": "real_yield_pct",
+        "name": "Real 10Y Yield",
+        "unit": "%",
+        "expr": "round((yield_10y_pct - core_pce_pct) * 100) / 100",
+        "formulaNote": "10Y Treasury Yield minus Core PCE Inflation"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "pce_rebound_breach",
+        "label": "Core Inflation Re-Accelerates",
+        "conditionExpr": "core_pce_pct >= 3.4",
+        "once": true,
+        "headline": "Core PCE climbs past 3.4%, forcing markets to price out rate cuts for the year!",
+        "effects": { "meterDelta": { "stagflation": 10, "bond_tantrum": 8 } }
+      },
+      {
+        "id": "sahm_unemployment_breach",
+        "label": "Labor Market Fracture",
+        "conditionExpr": "unemployment_pct >= 4.8",
+        "once": true,
+        "headline": "Unemployment crosses 4.8%, triggering broad recession calls and emergency cut pricing!",
+        "effects": { "meterDelta": { "hard_landing": 12 } }
+      }
+    ]
+  },
+  "nodeKindLabels": {
+    "hq": { "label": "Central Bank Command", "tip": "Monetary policy decision center setting benchmark rates and guidance." },
+    "hub": { "label": "Capital Market Hub", "tip": "High-speed bond and equity repricing venue." },
+    "residential": { "label": "Real Economy & Labor", "tip": "Household employment, wages, and consumption base." },
+    "industrial": { "label": "Credit & Refinancing Wall", "tip": "Rate-sensitive corporate and commercial real estate debt." },
+    "secret": { "label": "Inflation Signal Source", "tip": "Core price indices driving central bank reaction functions." },
+    "military": { "label": "Policy Backstop", "tip": "Emergency liquidity facilities and fiscal authorities." }
+  }
+}

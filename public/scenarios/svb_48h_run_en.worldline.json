@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "svb_48h_run_en",
+    "name": "Silicon Valley Bank: The 48-Hour Bank Run (Mar 2023)",
+    "subtitle": "$42B in single-day mobile wire outflows collide with underwater Treasury bonds and FDIC backstop timing",
+    "eraLabel": "Mar 8, 2023 · Liquidity Case",
+    "startYear": 2023,
+    "startMonth": 3,
+    "startDay": 8,
+    "meterStepDays": 1,
+    "stageType": "metro",
+    "themeAccent": "#f59e0b",
+    "surfaceLabel": "Bank Liquidity & Depositor Base",
+    "shadowLabel": "Digital Run & Bond Losses",
+    "introRevealLines": [
+      "On Mar 8, 2023, Silicon Valley Bank disclosed a $1.8B realized loss on Treasury sales and launched an emergency $2.25B equity raise.",
+      "The next day shares plunged 60% as VC group chats urged founders to wire out uninsured deposits, unleashing a $42B smartphone bank run.",
+      "Run counterfactuals on the 48-hour spiral: could an early Fed liquidity window or calmer VC messaging have prevented FDIC seizure?"
+    ],
+    "hookHeadline": "With 90% uninsured deposits and $42B in wire requests, could SVB survive 48 hours?",
+    "quickFacts": [
+      {
+        "tag": "Mar 8 Loss",
+        "title": "$1.8B Bond Sale Loss",
+        "detail": "Rate hikes battered long-duration Treasuries; emergency equity raise stalled"
+      },
+      {
+        "tag": "Mar 9 Cutoff",
+        "title": "60% Stock Drop & VC Alerts",
+        "detail": "Founders rushed mobile wire queues as uninsured deposit fears went viral",
+        "highlight": true
+      },
+      {
+        "tag": "Retrospective Check",
+        "title": "Liquidity Conservation Test",
+        "detail": "Audit daily cash depletion vs. uninsured deposits and test early Fed BTFP"
+      }
+    ],
+    "narratorStyle": "Financial risk desk wire focused on duration mismatch, uninsured deposit concentration, and bank-run contagion",
+    "seed": 20230308
+  },
+  "visual": {
+    "terrainPreset": "strategic_grid",
+    "surfaceSwarm": "traffic",
+    "shadowSwarm": "probes",
+    "clashFx": "orbital_strike",
+    "corruptFx": "window_corrupt",
+    "shadowHeatColor": "#f43f5e"
+  },
+  "balance": {
+    "leftLabel": "Liquidity Rescue & White Knight",
+    "rightLabel": "Digital Bank Run & FDIC Seizure",
+    "leftColor": "#38bdf8",
+    "rightColor": "#f43f5e",
+    "ratioExpr": "clamp((liquidity_collapse * 0.5 + contagion_fear * 0.32) - (bailout_deal * 0.42), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "svb_mgmt",
+      "name": "SVB Leadership & Underwriters",
+      "shortName": "SVB Rescue",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "Scrambling to close a $2.25B equity offering, calm founder calls, and pitch a weekend acquisition to money-center banks.",
+      "initialPower": 38,
+      "aggressiveness": 0.48
+    },
+    {
+      "id": "fed_fdic",
+      "name": "FDIC & Federal Reserve Stability Desk",
+      "shortName": "Fed / FDIC",
+      "color": "#10b981",
+      "isHidden": false,
+      "description": "Weighing receivership, systemic regional-bank contagion, and emergency par-value Treasury lending (BTFP).",
+      "initialPower": 52,
+      "aggressiveness": 0.56
+    },
+    {
+      "id": "vc_depositors",
+      "name": "VC Group Chats & Uninsured Depositors",
+      "shortName": "VC Run Wave",
+      "color": "#f43f5e",
+      "isHidden": true,
+      "description": "Over 90% of deposits exceed the $250K FDIC cap, creating a brutal first-mover advantage to wire funds out instantly.",
+      "initialPower": 64,
+      "aggressiveness": 0.9
+    },
+    {
+      "id": "bank_shorts",
+      "name": "Regional Bank Shorts & Rating Agencies",
+      "shortName": "Shorts/Ratings",
+      "color": "#f59e0b",
+      "isHidden": true,
+      "description": "Targeting unrealized HTM bond losses and cutting credit ratings across US regional banks.",
+      "initialPower": 56,
+      "aggressiveness": 0.84
+    }
+  ],
+  "nodes": [
+    {
+      "id": "svb_hq",
+      "name": "Santa Clara SVB HQ",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.25,
+      "y": 0.44,
+      "populationK": 85,
+      "initialFactionId": "svb_mgmt",
+      "initialOrder": 48,
+      "initialShadow": 66,
+      "initialPanic": 62
+    },
+    {
+      "id": "vc_chats",
+      "name": "Silicon Valley VC Group Chats",
+      "kind": "residential",
+      "landmark": "housing",
+      "x": 0.2,
+      "y": 0.72,
+      "populationK": 340,
+      "initialFactionId": "vc_depositors",
+      "initialOrder": 36,
+      "initialShadow": 78,
+      "initialPanic": 74
+    },
+    {
+      "id": "startup_treasury",
+      "name": "Startup Payroll & Wire Queues",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.46,
+      "y": 0.68,
+      "populationK": 410,
+      "initialFactionId": "vc_depositors",
+      "initialOrder": 42,
+      "initialShadow": 72,
+      "initialPanic": 68
+    },
+    {
+      "id": "bond_desk",
+      "name": "Long-Duration HTM Bond Book",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.44,
+      "y": 0.26,
+      "populationK": 120,
+      "initialFactionId": "bank_shorts",
+      "initialOrder": 40,
+      "initialShadow": 70,
+      "initialPanic": 52
+    },
+    {
+      "id": "ny_banks",
+      "name": "Wall Street Banks & Moody's",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.74,
+      "y": 0.36,
+      "populationK": 520,
+      "initialFactionId": "bank_shorts",
+      "initialOrder": 62,
+      "initialShadow": 58,
+      "initialPanic": 46
+    },
+    {
+      "id": "fdic_dc",
+      "name": "Washington FDIC & Treasury",
+      "kind": "military",
+      "landmark": "police_hq",
+      "x": 0.76,
+      "y": 0.16,
+      "populationK": 150,
+      "initialFactionId": "fed_fdic",
+      "initialOrder": 88,
+      "initialShadow": 44,
+      "initialPanic": 30
+    },
+    {
+      "id": "regional_banks",
+      "name": "US Regional Bank Sector",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.76,
+      "y": 0.72,
+      "populationK": 600,
+      "initialFactionId": "svb_mgmt",
+      "initialOrder": 58,
+      "initialShadow": 56,
+      "initialPanic": 48
+    }
+  ],
+  "edges": [
+    { "from": "svb_hq", "to": "vc_chats", "kind": "comms" },
+    { "from": "svb_hq", "to": "startup_treasury", "kind": "transit" },
+    { "from": "svb_hq", "to": "bond_desk", "kind": "comms" },
+    { "from": "vc_chats", "to": "startup_treasury", "kind": "highway" },
+    { "from": "bond_desk", "to": "ny_banks", "kind": "comms" },
+    { "from": "bond_desk", "to": "fdic_dc", "kind": "comms" },
+    { "from": "ny_banks", "to": "fdic_dc", "kind": "transit" },
+    { "from": "ny_banks", "to": "regional_banks", "kind": "highway" },
+    { "from": "startup_treasury", "to": "regional_banks", "kind": "sea" }
+  ],
+  "relics": [
+    {
+      "id": "mobile_wire",
+      "name": "$42B Mobile Wire Outflow Wave",
+      "shortCode": "RUN",
+      "color": "#f43f5e",
+      "description": "Instant smartphone wire requests draining SVB's liquid reserves faster than any historic bank run.",
+      "initialFactionId": "vc_depositors",
+      "initialHolderName": "Startup Treasurers",
+      "initialNodeId": "startup_treasury",
+      "powerBonus": 25,
+      "sideEffectMeterId": "liquidity_collapse",
+      "sideEffectPerWeek": 0.9
+    },
+    {
+      "id": "emergency_raise",
+      "name": "$2.25B Emergency Equity Raise",
+      "shortCode": "EQUITY",
+      "color": "#38bdf8",
+      "description": "Underwritten capital raise meant to plug the realized bond loss; collapse kills market confidence.",
+      "initialFactionId": "svb_mgmt",
+      "initialHolderName": "Underwriting Desk",
+      "initialNodeId": "svb_hq",
+      "powerBonus": 18,
+      "sideEffectMeterId": "bailout_deal",
+      "sideEffectPerWeek": 1
+    },
+    {
+      "id": "fdic_hammer",
+      "name": "FDIC Receivership & Fed BTFP",
+      "shortCode": "FDIC",
+      "color": "#10b981",
+      "description": "Emergency regulatory closure power paired with the Fed's par-value Treasury liquidity backstop.",
+      "initialFactionId": "fed_fdic",
+      "initialHolderName": "FDIC Crisis Team",
+      "initialNodeId": "fdic_dc",
+      "powerBonus": 22,
+      "sideEffectMeterId": "bailout_deal",
+      "sideEffectPerWeek": 0.9
+    }
+  ],
+  "meters": [
+    {
+      "id": "liquidity_collapse",
+      "name": "Liquidity Exhaustion & Seizure",
+      "icon": "flame",
+      "description": "Wire outflows exhaust available cash and collateral, forcing California DFPI & FDIC closure.",
+      "color": "#f43f5e",
+      "initial": 34,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(liquidity_collapse + (power_vc_depositors * 0.17) + (avg_panic * 0.10) + (relics_vc_depositors * 3.5) - (power_svb_mgmt * 0.15), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "bailout_deal",
+      "name": "White-Knight Acquisition Rescue",
+      "icon": "shield",
+      "description": "Emergency capital raise closes or a major Wall Street bank acquires SVB before receivership.",
+      "color": "#38bdf8",
+      "initial": 26,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(bailout_deal + (power_svb_mgmt * 0.36) + (power_fed_fdic * 0.28) - (power_vc_depositors * 0.08), 0, 100)"
+    },
+    {
+      "id": "contagion_fear",
+      "name": "Regional Bank Contagion",
+      "icon": "zap",
+      "description": "Depositor panic spills into peer regional banks and stablecoin reserves, forcing systemic backstops.",
+      "color": "#f59e0b",
+      "initial": 30,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(contagion_fear + (power_bank_shorts * 0.35) + (avg_shadow * 0.20) - (power_fed_fdic * 0.08), 0, 100)",
+      "warningThreshold": 72
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "fed_btfp_early",
+      "title": "Fed Announces Par-Value BTFP Window Early",
+      "tag": "Early Backstop",
+      "description": "The Federal Reserve opens par-value Treasury collateral lending on Day 2 before the run spirals.",
+      "butterflyPreview": "Contagion -22%, Liquidity Collapse -14%, Rescue +20%.",
+      "effects": {
+        "meterDelta": { "contagion_fear": -22, "bailout_deal": 20, "liquidity_collapse": -14 },
+        "stockDelta": { "cash_reserves_b": 45 },
+        "factionPowerDelta": { "fed_fdic": 14, "vc_depositors": -12 },
+        "targetNodeId": "fdic_dc"
+      }
+    },
+    {
+      "id": "vc_withdraw_alert",
+      "title": "Top VCs Issue Urgent 'Pull Funds Now' Alerts",
+      "tag": "Herd Run",
+      "description": "Major venture firms advise hundreds of portfolio founders simultaneously to diversify out of SVB.",
+      "butterflyPreview": "Liquidity Collapse +24%, Contagion +14%, Cash Reserves -$18B.",
+      "effects": {
+        "meterDelta": { "liquidity_collapse": 24, "contagion_fear": 14 },
+        "stockDelta": { "cash_reserves_b": -18 },
+        "factionPowerDelta": { "vc_depositors": 14, "svb_mgmt": -10 },
+        "targetNodeId": "vc_chats"
+      }
+    },
+    {
+      "id": "moodys_downgrade",
+      "title": "Credit Downgrade Kills $2.25B Equity Raise",
+      "tag": "Credit Freeze",
+      "description": "Rating downgrade triggers investor pullbacks, shutting SVB out of public capital markets.",
+      "butterflyPreview": "Liquidity Collapse +20%, White-Knight Rescue -16%.",
+      "effects": {
+        "meterDelta": { "liquidity_collapse": 20, "bailout_deal": -16 },
+        "factionPowerDelta": { "bank_shorts": 10, "svb_mgmt": -12 },
+        "targetNodeId": "ny_banks"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "svb_wire_jam",
+      "conditionExpr": "liquidity_collapse >= 65",
+      "headline": "SVB online wire queues jam as single-day withdrawal requests approach $42B!",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "fdic_takeover",
+      "title": "Liquidity Exhausted · FDIC Seizes SVB",
+      "tone": "cataclysm",
+      "badge": "FDIC Seizure",
+      "conditionExpr": "liquidity_collapse >= 100",
+      "epilogue": "Digital wire outflows drain liquid reserves in 48 hours; the equity raise collapses and regulators place SVB into FDIC receivership."
+    },
+    {
+      "id": "white_knight_save",
+      "title": "White-Knight Acquisition Halts the Run",
+      "tone": "utopia",
+      "badge": "Market Rescue",
+      "conditionExpr": "bailout_deal >= 100",
+      "epilogue": "A money-center bank steps in with a weekend acquisition and fresh capital before cash reserves hit zero."
+    },
+    {
+      "id": "systemic_contagion",
+      "title": "Regional Bank Dominoes & Systemic Backstop",
+      "tone": "dystopia",
+      "badge": "Contagion",
+      "conditionExpr": "contagion_fear >= 100",
+      "epilogue": "Panic jumps to peer regional banks and stablecoins, forcing emergency weekend federal deposit guarantees."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "vc_panic_cascade",
+      "fromActor": "Top Silicon Valley VCs",
+      "fromFactionId": "vc_depositors",
+      "toActor": "Startup Treasury Accounts",
+      "toFactionId": "svb_mgmt",
+      "kind": "leverage",
+      "label": "Fragile Decades-Old Trust",
+      "description": "SVB banked half of US venture-backed startups, but uninsured balances created a fragile prisoner's dilemma.",
+      "flipConditionExpr": "liquidity_collapse >= 68",
+      "flippedKind": "rival",
+      "flippedLabel": "Synchronized Digital Stampede",
+      "flipHeadline": "VC group chats flip to 'wire out first, ask questions later', triggering an unprecedented digital stampede!",
+      "flipEffects": {
+        "meterDelta": { "liquidity_collapse": 10, "contagion_fear": 10 },
+        "factionPowerDelta": { "vc_depositors": 8, "svb_mgmt": -6 },
+        "targetNodeId": "startup_treasury"
+      }
+    }
+  ],
+  "realityTimeline": [
+    {
+      "day": 1,
+      "dateLabel": "Mar 8, 2023",
+      "title": "$1.8B Treasury loss & emergency equity raise",
+      "summary": "SVB sells $21B AFS bond portfolio at a $1.8B loss and attempts a $2.25B share sale.",
+      "status": "occurred",
+      "sourceNote": "SVB 8-K Filing",
+      "realityMetrics": { "liquidity_collapse": 40, "bailout_deal": 28, "contagion_fear": 26 }
+    },
+    {
+      "day": 2,
+      "dateLabel": "Mar 9, 2023 (Cutoff)",
+      "title": "Stock plunges 60%; $42B in withdrawal requests",
+      "summary": "Founders rush mobile wire portals after VC alerts spread across group chats.",
+      "status": "occurred",
+      "sourceNote": "WSJ / CNBC",
+      "realityMetrics": { "liquidity_collapse": 56, "bailout_deal": 26, "contagion_fear": 48 }
+    },
+    {
+      "day": 3,
+      "dateLabel": "Mar 10, 2023 (Outcome)",
+      "title": "Regulators close SVB; FDIC appointed receiver",
+      "summary": "California DFPI shutters SVB after liquidity runs dry and no private buyer materializes.",
+      "status": "occurred",
+      "sourceNote": "FDIC Press Release",
+      "realityMetrics": { "liquidity_collapse": 100, "bailout_deal": 0, "contagion_fear": 82 }
+    }
+  ],
+  "ledger": {
+    "title": "SVB Cash Reserves & Uninsured Deposit Ledger",
+    "summary": "Tracks the real 48-hour dollar cliff: $42B in Mar 9 wire requests drops liquid cash from $60B to ~$18B before Day 3 exhausts reserves.",
+    "stocks": [
+      {
+        "id": "cash_reserves_b",
+        "name": "Liquid Cash Reserves",
+        "unit": "$B",
+        "initial": 60,
+        "min": 0,
+        "max": 180,
+        "dailyDeltaExpr": "-(day <= 2 ? (1.2 + liquidity_collapse * 0.015) : (17.8 + liquidity_collapse * 0.095 - bailout_deal * 0.085 + seed_noise * 1.8))",
+        "formulaNote": "Day 2 step shock models the $42B wire wave; Day 3 reflects queued withdrawals against remaining cash",
+        "threshold": 4,
+        "thresholdDirection": "below",
+        "color": "#ff3b30"
+      },
+      {
+        "id": "uninsured_deposits_b",
+        "name": "Uninsured Deposits",
+        "unit": "$B",
+        "initial": 165,
+        "min": 0,
+        "max": 180,
+        "dailyDeltaExpr": "-(day <= 2 ? (2.5 + liquidity_collapse * 0.04) : (18 + liquidity_collapse * 0.14 - bailout_deal * 0.07 + seed_noise * 2.4))",
+        "formulaNote": "Daily outflow of uninsured startup & VC deposits above the $250K FDIC cap",
+        "threshold": 40,
+        "thresholdDirection": "below",
+        "color": "#eab308"
+      },
+      {
+        "id": "bond_mtm_loss_b",
+        "name": "Realized Bond Loss",
+        "unit": "$B",
+        "initial": 1.8,
+        "min": 0,
+        "max": 22,
+        "dailyDeltaExpr": "max(0, (liquidity_collapse - bailout_deal) * 0.085 + seed_noise * 0.4)",
+        "formulaNote": "Incremental loss realized when forced to liquidate underwater HTM Treasuries",
+        "threshold": 15,
+        "thresholdDirection": "above",
+        "color": "#f59e0b"
+      }
+    ],
+    "derived": [
+      {
+        "id": "cash_coverage_pct",
+        "name": "Cash Coverage Ratio",
+        "unit": "%",
+        "expr": "round((cash_reserves_b / max(1, uninsured_deposits_b)) * 100)",
+        "formulaNote": "Liquid Cash Reserves / Remaining Uninsured Deposits * 100%"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "svb_day2_run_cliff",
+        "label": "Mar 9 $42B Wire-Run Cliff",
+        "conditionExpr": "day >= 2",
+        "once": true,
+        "headline": "Synchronized VC alerts trigger a $42B single-day wire surge, slashing liquid cash from $60B to ~$18B!",
+        "effects": {
+          "stockDelta": { "cash_reserves_b": -40.2, "uninsured_deposits_b": -38 },
+          "meterDelta": { "liquidity_collapse": 6, "contagion_fear": 10 }
+        }
+      },
+      {
+        "id": "svb_cash_floor",
+        "label": "Liquid Cash Breaches $4B Floor",
+        "conditionExpr": "cash_reserves_b <= 4",
+        "once": true,
+        "headline": "Liquid cash drops below the $4B floor — wire clearing faces imminent halt and FDIC takeover!",
+        "effects": { "meterDelta": { "liquidity_collapse": 8 } }
+      }
+    ]
+  },
+  "nodeKindLabels": {
+    "hq": { "label": "Bank Management HQ", "tip": "Liquidity desk, equity raise negotiations, and crisis command." },
+    "hub": { "label": "Wire Clearing & Markets", "tip": "High-speed wire queues and Wall Street equity pricing." },
+    "residential": { "label": "VC & Founder Network", "tip": "Tightly connected uninsured startup depositors prone to herd runs." },
+    "industrial": { "label": "Regional Bank Sector", "tip": "Peer regional balance sheets exposed to contagion." },
+    "secret": { "label": "HTM Bond Portfolio", "tip": "Long-duration Treasury book carrying rate-hike unrealized losses." },
+    "military": { "label": "Federal Backstop", "tip": "FDIC receivership authority and Federal Reserve emergency facilities." }
+  }
+}

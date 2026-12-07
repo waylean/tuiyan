@@ -1,0 +1,631 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "openai_5_days",
+    "name": "OpenAI五日逼宫与CEO去留",
+    "subtitle": "董事会罢免奥特曼后，770名员工联署与微软算力介入的治理反转",
+    "eraLabel": "2023.11.17 起 · 历史盲测对照案例",
+    "startYear": 2023,
+    "startMonth": 11,
+    "startDay": 17,
+    "meterStepDays": 1,
+    "stageType": "metro",
+    "themeAccent": "#10b981",
+    "surfaceLabel": "研发与资本生态",
+    "shadowLabel": "治理裂痕与人才流失",
+    "introRevealLines": [
+      "2023年11月17日，OpenAI 非营利董事会以“沟通不够坦诚”突发罢免 CEO Sam Altman，总裁 Greg Brockman 随即宣布辞职。",
+      "消息震惊全球 AI 行业：微软百亿美元算力合作悬而未决，核心研发团队陷入剧烈动荡，非营利安全派与商业扩张派彻底摊牌。",
+      "截至 11 月 19 日（盲测截断日），局势悬于一线：是创始人逆转回归、微软全盘收编、公司分崩离析，还是安全派强行稳住治理？"
+    ],
+    "hookHeadline": "只给 2023.11.17–19 的前半段情报，模型能否盲测出 Altman 回归结局？",
+    "quickFacts": [
+      {
+        "tag": "11.17 突发罢免",
+        "title": "非营利董事会动手",
+        "detail": "Altman 遭突然解职，Greg Brockman 愤然离场"
+      },
+      {
+        "tag": "11.19 盲测截断点",
+        "title": "周末谈判拉锯",
+        "detail": "投资方与微软紧急介入，临时 CEO 人选反复横跳",
+        "highlight": true
+      },
+      {
+        "tag": "11.22 真实终局",
+        "title": "盲测检验目标",
+        "detail": "严格屏蔽 11.20 后全员联署与回归结果，检验预测力"
+      }
+    ],
+    "narratorStyle": "硬核硅谷公司治理与科技资本战报风格，聚焦非营利控制权、核心研发人才留存与云巨头算力绑定",
+    "seed": 20231117
+  },
+  "visual": {
+    "terrainPreset": "strategic_grid",
+    "surfaceSwarm": "traffic",
+    "shadowSwarm": "probes",
+    "clashFx": "orbital_strike",
+    "corruptFx": "window_corrupt",
+    "shadowHeatColor": "#f43f5e"
+  },
+  "balance": {
+    "leftLabel": "商业生态与创始人阵营",
+    "rightLabel": "治理僵局与团队瓦解",
+    "leftColor": "#10b981",
+    "rightColor": "#f43f5e",
+    "ratioExpr": "clamp((board_lockin * 0.38 + talent_exodus * 0.42 + rival_poach * 0.25) - (return_coalition * 0.42), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "founder_staff",
+      "name": "创始人与核心研发联盟",
+      "shortName": "研发/回归派",
+      "color": "#10b981",
+      "isHidden": false,
+      "description": "Altman、Greg Brockman 及高度认同产品商业化节奏的核心研究者，掌握最关键的模型迭代能力。",
+      "initialPower": 58,
+      "aggressiveness": 0.72
+    },
+    {
+      "id": "msft_investors",
+      "name": "微软与顶级风投阵营",
+      "shortName": "微软/资本",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "投入百亿美元资金与 Azure 算力集群的最大金主，把业务连续性与 IP 稳定视为最高底线。",
+      "initialPower": 56,
+      "aggressiveness": 0.66
+    },
+    {
+      "id": "nonprofit_board",
+      "name": "非营利安全治理董事会",
+      "shortName": "非营利董事",
+      "color": "#f43f5e",
+      "isHidden": true,
+      "description": "手握法定最终任免权的少数非营利董事，强调 AGI 安全治理优先于商业估值与资本诉求。",
+      "initialPower": 46,
+      "aggressiveness": 0.78
+    },
+    {
+      "id": "rival_labs",
+      "name": "竞争 AI 实验室与挖角资本",
+      "shortName": "竞品实验室",
+      "color": "#f59e0b",
+      "isHidden": true,
+      "description": "趁内部地震迅速抛出高额算力与薪酬包，试图挖走 OpenAI 核心研究员并抢占企业级 API 客户。",
+      "initialPower": 42,
+      "aggressiveness": 0.68
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sf_hq",
+      "name": "旧金山先锋大厦总部",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.26,
+      "y": 0.44,
+      "populationK": 77,
+      "initialFactionId": "founder_staff",
+      "initialOrder": 64,
+      "initialShadow": 48,
+      "initialPanic": 44
+    },
+    {
+      "id": "research_floor",
+      "name": "前沿模型研发核心层",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.17,
+      "y": 0.68,
+      "populationK": 35,
+      "initialFactionId": "founder_staff",
+      "initialOrder": 70,
+      "initialShadow": 36,
+      "initialPanic": 40
+    },
+    {
+      "id": "board_chamber",
+      "name": "非营利董事会决议席",
+      "kind": "military",
+      "landmark": "police_hq",
+      "x": 0.48,
+      "y": 0.2,
+      "populationK": 10,
+      "initialFactionId": "nonprofit_board",
+      "initialOrder": 82,
+      "initialShadow": 62,
+      "initialPanic": 24
+    },
+    {
+      "id": "msft_redmond",
+      "name": "微软雷德蒙德总部",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.72,
+      "y": 0.26,
+      "populationK": 420,
+      "initialFactionId": "msft_investors",
+      "initialOrder": 84,
+      "initialShadow": 28,
+      "initialPanic": 30
+    },
+    {
+      "id": "vc_sandhill",
+      "name": "沙丘路风投联合体",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.56,
+      "y": 0.48,
+      "populationK": 180,
+      "initialFactionId": "msft_investors",
+      "initialOrder": 66,
+      "initialShadow": 42,
+      "initialPanic": 38
+    },
+    {
+      "id": "azure_cluster",
+      "name": "Azure 超级算力集群",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.78,
+      "y": 0.56,
+      "populationK": 260,
+      "initialFactionId": "msft_investors",
+      "initialOrder": 82,
+      "initialShadow": 26,
+      "initialPanic": 20
+    },
+    {
+      "id": "enterprise_api",
+      "name": "全球企业级 API 生态",
+      "kind": "residential",
+      "landmark": "housing",
+      "x": 0.44,
+      "y": 0.76,
+      "populationK": 520,
+      "initialFactionId": "founder_staff",
+      "initialOrder": 68,
+      "initialShadow": 38,
+      "initialPanic": 42
+    },
+    {
+      "id": "rival_hq",
+      "name": "竞品实验室与挖角阵营",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.72,
+      "y": 0.78,
+      "populationK": 240,
+      "initialFactionId": "rival_labs",
+      "initialOrder": 76,
+      "initialShadow": 54,
+      "initialPanic": 18
+    }
+  ],
+  "edges": [
+    {
+      "from": "sf_hq",
+      "to": "research_floor",
+      "kind": "comms"
+    },
+    {
+      "from": "sf_hq",
+      "to": "board_chamber",
+      "kind": "comms"
+    },
+    {
+      "from": "sf_hq",
+      "to": "vc_sandhill",
+      "kind": "highway"
+    },
+    {
+      "from": "sf_hq",
+      "to": "enterprise_api",
+      "kind": "transit"
+    },
+    {
+      "from": "research_floor",
+      "to": "enterprise_api",
+      "kind": "transit"
+    },
+    {
+      "from": "board_chamber",
+      "to": "msft_redmond",
+      "kind": "comms"
+    },
+    {
+      "from": "board_chamber",
+      "to": "vc_sandhill",
+      "kind": "comms"
+    },
+    {
+      "from": "msft_redmond",
+      "to": "azure_cluster",
+      "kind": "highway"
+    },
+    {
+      "from": "msft_redmond",
+      "to": "vc_sandhill",
+      "kind": "comms"
+    },
+    {
+      "from": "vc_sandhill",
+      "to": "enterprise_api",
+      "kind": "comms"
+    },
+    {
+      "from": "azure_cluster",
+      "to": "rival_hq",
+      "kind": "sea"
+    },
+    {
+      "from": "enterprise_api",
+      "to": "rival_hq",
+      "kind": "highway"
+    }
+  ],
+  "relics": [
+    {
+      "id": "staff_petition",
+      "name": "核心团队集体离职筹码",
+      "shortCode": "联署",
+      "color": "#10b981",
+      "description": "掌握模型研发命脉的员工集体表态权，一旦形成压倒性共识即可架空董事会决议。",
+      "initialFactionId": "founder_staff",
+      "initialHolderName": "核心研发骨干",
+      "initialNodeId": "research_floor",
+      "powerBonus": 24,
+      "sideEffectMeterId": "return_coalition",
+      "sideEffectPerWeek": 0.9
+    },
+    {
+      "id": "azure_compute",
+      "name": "百亿算力与新部门兜底权",
+      "shortCode": "算力",
+      "color": "#38bdf8",
+      "description": "微软掌握的算力命脉与随时为离职团队提供同等薪酬收编方案的战略底牌。",
+      "initialFactionId": "msft_investors",
+      "initialHolderName": "微软高管团队",
+      "initialNodeId": "msft_redmond",
+      "powerBonus": 22,
+      "sideEffectMeterId": "talent_exodus",
+      "sideEffectPerWeek": 1.1
+    },
+    {
+      "id": "charter_veto",
+      "name": "非营利章程法定否决权",
+      "shortCode": "章程",
+      "color": "#f43f5e",
+      "description": "OpenAI 独特架构赋予非营利董事会的法定最终控制权，不受普通股权直接投票罢免。",
+      "initialFactionId": "nonprofit_board",
+      "initialHolderName": "非营利独立董事",
+      "initialNodeId": "board_chamber",
+      "powerBonus": 21,
+      "sideEffectMeterId": "board_lockin",
+      "sideEffectPerWeek": 1.1
+    }
+  ],
+  "meters": [
+    {
+      "id": "return_coalition",
+      "name": "创始人回归合力",
+      "icon": "crown",
+      "description": "员工联署、投资方与微软联合施压逼迫董事会妥协重组的压强；满 100% 触发创始人回归。",
+      "color": "#10b981",
+      "initial": 30,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(return_coalition + (power_founder_staff * 0.13) + (power_msft_investors * 0.08) + (relics_founder_staff * 2.5) - (power_nonprofit_board * 0.08), 0, 100)"
+    },
+    {
+      "id": "talent_exodus",
+      "name": "整建制出走吸收率",
+      "icon": "rocket",
+      "description": "若谈判破裂，核心研发团队整建制转入微软新 AI 部门架空原公司的进度；满 100% 触发微软收编。",
+      "color": "#38bdf8",
+      "initial": 25,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(talent_exodus + (power_msft_investors * 0.18) + (avg_panic * 0.12) - (power_nonprofit_board * 0.05), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "board_lockin",
+      "name": "安全治理强硬锁死度",
+      "icon": "shield",
+      "description": "非营利董事会顶住资本与员工反抗、强行扶植外部临时 CEO 完成交接的稳固度。",
+      "color": "#f43f5e",
+      "initial": 28,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(board_lockin + (power_nonprofit_board * 0.19) + (relics_nonprofit_board * 3.6) - (power_founder_staff * 0.06), 0, 100)",
+      "warningThreshold": 72
+    },
+    {
+      "id": "rival_poach",
+      "name": "客户流失与人才瓜分率",
+      "icon": "zap",
+      "description": "企业客户恐慌迁移 API、竞品实验室趁乱挖角核心人才导致公司失血瓦解的进度。",
+      "color": "#f59e0b",
+      "initial": 24,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(rival_poach + (power_rival_labs * 0.17) + (avg_shadow * 0.11) - (power_founder_staff * 0.05), 0, 100)",
+      "warningThreshold": 72
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "weekend_investor_push",
+      "title": "顶级风投周末联合施压董事会",
+      "tag": "资本施压",
+      "description": "主要机构股东警告，若无法迅速恢复领导层稳定，原定百亿美元估值要约收购将面临流产。",
+      "butterflyPreview": "创始人回归合力 +20%，非营利董事阵营承压。",
+      "effects": {
+        "meterDelta": {
+          "return_coalition": 20,
+          "board_lockin": -10
+        },
+        "factionPowerDelta": {
+          "msft_investors": 10,
+          "nonprofit_board": -8
+        },
+        "targetNodeId": "vc_sandhill"
+      }
+    },
+    {
+      "id": "interim_ceo_switch",
+      "title": "董事会凌晨更换外部临时 CEO",
+      "tag": "治理强硬",
+      "description": "非营利董事会拒绝妥协，强行任命外部高管接任临时 CEO，引发内部员工剧烈震动。",
+      "butterflyPreview": "安全治理锁死度 +18%，但团队出走与恐慌同步飙升 +18%。",
+      "effects": {
+        "meterDelta": {
+          "board_lockin": 18,
+          "talent_exodus": 18
+        },
+        "factionPowerDelta": {
+          "nonprofit_board": 8,
+          "founder_staff": 6
+        },
+        "targetNodeId": "board_chamber"
+      }
+    },
+    {
+      "id": "rival_open_offers",
+      "title": "竞品实验室向全体员工抛出即时录用",
+      "tag": "人才抢夺",
+      "description": "多家竞争对手直接公布快速通道，承诺全额匹配薪酬与算力配额，加速客户与人才分流。",
+      "butterflyPreview": "客户流失与人才瓜分率 +22%，原总部稳定度下降。",
+      "effects": {
+        "meterDelta": {
+          "rival_poach": 22,
+          "return_coalition": -8
+        },
+        "factionPowerDelta": {
+          "rival_labs": 12
+        },
+        "targetNodeId": "rival_hq"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "oa_revolt",
+      "conditionExpr": "return_coalition >= 58",
+      "headline": "硅谷快讯：核心研发团队开始串联表态，要求现有董事会辞职并恢复原核心管理层。",
+      "once": true
+    },
+    {
+      "id": "oa_msft",
+      "conditionExpr": "talent_exodus >= 56",
+      "headline": "资本动态：微软已备妥独立高级 AI 部门方案，随时准备整建制承接离职团队。",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "founder_return",
+      "title": "创始人逆转回归 · 董事会彻底重组",
+      "tone": "utopia",
+      "badge": "回归重组线",
+      "conditionExpr": "return_coalition >= 100",
+      "epilogue": "在核心研发集体施压与微软、投资方的联合夹击下，原非营利董事会失去谈判筹码，Sam Altman 回归 CEO 并组建全新过渡董事会。"
+    },
+    {
+      "id": "msft_absorption",
+      "title": "微软零成本整建制收编 · 原壳空心化",
+      "tone": "twist",
+      "badge": "巨头收编线",
+      "conditionExpr": "talent_exodus >= 100",
+      "epilogue": "董事会拒绝让步导致谈判彻底破裂，微软顺势将核心创始人与绝大多数研究员整体吸纳至新部门，原公司仅余空壳。"
+    },
+    {
+      "id": "board_hard_hold",
+      "title": "非营利安全派硬顶成功 · 转向慢速科研",
+      "tone": "dystopia",
+      "badge": "强治理控盘线",
+      "conditionExpr": "board_lockin >= 100",
+      "epilogue": "非营利董事会借助章程否决权强行稳住外部临时 CEO，公司大幅收缩激进商业化，估值腰斩但守住非营利控制权。"
+    },
+    {
+      "id": "talent_fragmentation",
+      "title": "多方挖角瓦解 · 大模型格局提前群雄割据",
+      "tone": "cataclysm",
+      "badge": "生态瓦解线",
+      "conditionExpr": "rival_poach >= 100",
+      "epilogue": "持续僵局令核心团队四散流向各大竞争实验室，企业级 API 客户大举迁移，单极先发优势彻底终结。"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "chief_scientist_flip",
+      "fromActor": "原董事会内核心科研派",
+      "fromFactionId": "nonprofit_board",
+      "toActor": "创始人与核心研发联盟",
+      "toFactionId": "founder_staff",
+      "kind": "rival",
+      "label": "安全理念对立",
+      "description": "核心科研董事最初推动罢免，但眼见公司濒临解体与全员反水，立场高度承压。",
+      "flipConditionExpr": "return_coalition >= 66",
+      "flippedKind": "ally",
+      "flippedLabel": "公开悔意倒戈",
+      "flipHeadline": "关键科研董事公开表态后悔参与罢免，呼吁全力团结重建公司，原董事会统一战线瞬间瓦解！",
+      "flipEffects": {
+        "meterDelta": {
+          "return_coalition": 10,
+          "board_lockin": -10
+        },
+        "factionPowerDelta": {
+          "founder_staff": 8,
+          "nonprofit_board": -8
+        },
+        "targetNodeId": "board_chamber"
+      }
+    },
+    {
+      "id": "msft_to_staff",
+      "fromActor": "微软雷德蒙德总部",
+      "fromFactionId": "msft_investors",
+      "toActor": "非营利董事会",
+      "toFactionId": "nonprofit_board",
+      "kind": "leverage",
+      "label": "算力与合同施压",
+      "description": "微软虽无董事会投票权，但握有算力集群与收编兜底权，随时可倒逼董事会无牌可打。",
+      "flipConditionExpr": "talent_exodus >= 58 || board_lockin >= 60",
+      "flippedKind": "rival",
+      "flippedLabel": "亮出收编底牌",
+      "flipHeadline": "微软直接亮出“整建制收编”底牌，彻底抽干非营利董事会的谈判筹码！",
+      "flipEffects": {
+        "meterDelta": {
+          "talent_exodus": 12,
+          "board_lockin": -6
+        },
+        "factionPowerDelta": {
+          "msft_investors": 8,
+          "nonprofit_board": -6
+        },
+        "targetNodeId": "msft_redmond"
+      }
+    }
+  ],
+  "realityTimeline": [
+    {
+      "day": 1,
+      "dateLabel": "2023年11月17日",
+      "title": "突发罢免 Sam Altman",
+      "summary": "非营利董事会宣布解职 Altman，Greg Brockman 辞职，Mira Murati 暂代临时 CEO。",
+      "status": "occurred",
+      "sourceNote": "OpenAI Blog",
+      "realityMetrics": {
+        "return_coalition": 36,
+        "talent_exodus": 24,
+        "board_lockin": 48,
+        "rival_poach": 20
+      }
+    },
+    {
+      "day": 3,
+      "dateLabel": "2023年11月19日（盲测截止）",
+      "title": "周末谈判拉锯与外部临时 CEO 风声",
+      "summary": "微软与顶级风投介入撮合回归未果，董事会酝酿引入外部临时 CEO，核心团队情绪逼近沸点。",
+      "status": "occurred",
+      "sourceNote": "The Information / Bloomberg",
+      "realityMetrics": {
+        "return_coalition": 54,
+        "talent_exodus": 46,
+        "board_lockin": 52,
+        "rival_poach": 30
+      }
+    },
+    {
+      "day": 6,
+      "dateLabel": "2023年11月22日（盲测目标日）",
+      "title": "真实结局：Altman 回归并重组董事会",
+      "summary": "微软先宣布收编、超 95% 员工联署逼宫且关键董事倒戈后，OpenAI 官宣 Altman 回归 CEO 并重组董事会。",
+      "status": "occurred",
+      "sourceNote": "OpenAI 官方声明",
+      "realityMetrics": {
+        "return_coalition": 100,
+        "talent_exodus": 32,
+        "board_lockin": 10,
+        "rival_poach": 18
+      }
+    }
+  ],
+  "ledger": {
+    "title": "OpenAI 770 人核心生产力与算力筹码账本",
+    "summary": "用真实研发员工联署人数与云算力承诺核算治理博弈，联署突破 462 人（60%）即触发逼宫红线。",
+    "stocks": [
+      {
+        "id": "petition_staff",
+        "name": "联署施压员工数",
+        "unit": "人",
+        "initial": 85,
+        "min": 0,
+        "max": 770,
+        "dailyDeltaExpr": "65 + return_coalition * 1.15 + talent_exodus * 0.45 - board_lockin * 0.55 + seed_noise * 24",
+        "formulaNote": "每日新增联署随微软兜底与回归动员阶跃跃升（Day 3–4 冲破 500–700 人）",
+        "threshold": 462,
+        "thresholdDirection": "above",
+        "color": "#22c55e"
+      },
+      {
+        "id": "msft_compute_pledge",
+        "name": "外部算力兜底承诺",
+        "unit": "亿美元",
+        "initial": 130,
+        "min": 0,
+        "max": 200,
+        "dailyDeltaExpr": "(return_coalition - board_lockin) * 0.28 + seed_noise * 2.5",
+        "formulaNote": "大金主云集群与全员接收承诺的动态加码额度",
+        "color": "#e5e5e5"
+      }
+    ],
+    "derived": [
+      {
+        "id": "petition_ratio_pct",
+        "name": "核心员工联署比例",
+        "unit": "%",
+        "expr": "round((petition_staff / 770) * 100)",
+        "formulaNote": "联署人数 ÷ 770 名总员工 × 100%（逼宫红线 60%）"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "openai_day3_msft_surge",
+        "label": "11月19日微软宣布收编·联署井喷",
+        "conditionExpr": "day >= 3",
+        "once": true,
+        "headline": "微软亮出全员接收与算力承诺后，单日新增超 320 名核心研发签署联署公开信！",
+        "effects": {
+          "stockDelta": { "petition_staff": 320, "msft_compute_pledge": 25 },
+          "meterDelta": { "return_coalition": 6, "talent_exodus": 10 }
+        }
+      },
+      {
+        "id": "openai_60pct_line",
+        "label": "联署突破 60% 物理红线",
+        "conditionExpr": "petition_staff >= 462",
+        "once": true,
+        "headline": "超过 462 名（60%）核心研发员工签署联署，董事会纸面投票权遭遇生产力硬约束！",
+        "effects": {
+          "meterDelta": { "return_coalition": 6, "board_lockin": -6 }
+        }
+      }
+    ]
+  },
+  "nodeKindLabels": {
+    "hq": { "label": "治理与决策核心", "tip": "掌握任免权与谈判主导权的公司核心中枢。" },
+    "hub": { "label": "研发与算力枢纽", "tip": "核心模型团队与算力调度交汇点，人员动向直接决定公司估值存亡。" },
+    "residential": { "label": "员工与开发者社群", "tip": "770 名核心研发人员与行业生态舆论的聚集共振区。" },
+    "industrial": { "label": "云算力与商业客户网", "tip": "独家云算力集群与企业 API 客户构成的真实商业生命线。" },
+    "secret": { "label": "闭门谈判与资本节点", "tip": "大金主、投资方与临时 CEO 暗线博弈的高杠杆策源地。" },
+    "military": { "label": "非营利董事会权力点", "tip": "依据公司章程握有法定投票权的制度硬约束节点。" }
+  }
+}

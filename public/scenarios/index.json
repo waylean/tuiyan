@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ai_capex_bubble_en",
+    "name": "The $300B AI CapEx Reckoning: Supercycle or Bust?",
+    "subtitle": "Hyperscaler GPU spending races against enterprise ROI, grid limits, and open-weight commoditization",
+    "eraLabel": "2026 · Tech & Macro",
+    "themeAccent": "#38bdf8",
+    "lang": "en",
+    "file": "/scenarios/ai_capex_bubble_en.worldline.json",
+    "hasRealityTimeline": false
+  },
+  {
+    "id": "fed_rate_cut_en",
+    "name": "The Fed's Knife-Edge: Rate Cut vs. Sticky Inflation",
+    "subtitle": "Central bank credibility collides with sticky services inflation, bond vigilantes, and cooling payrolls",
+    "eraLabel": "2026 · Macro Policy",
+    "themeAccent": "#f59e0b",
+    "lang": "en",
+    "file": "/scenarios/fed_rate_cut_en.worldline.json",
+    "hasRealityTimeline": false
+  },
+  {
+    "id": "openai_5_days_en",
+    "name": "OpenAI's 5-Day Boardroom Coup (Nov 2023)",
+    "subtitle": "After the surprise firing of Sam Altman, 95% staff revolt and Microsoft compute leverage collide with the board",
+    "eraLabel": "Nov 2023 · Governance",
+    "themeAccent": "#38bdf8",
+    "lang": "en",
+    "file": "/scenarios/openai_5_days_en.worldline.json",
+    "hasRealityTimeline": true
+  },
+  {
+    "id": "svb_48h_run_en",
+    "name": "Silicon Valley Bank: The 48-Hour Bank Run (Mar 2023)",
+    "subtitle": "$42B in single-day mobile wire outflows collide with underwater Treasury bonds and FDIC backstop timing",
+    "eraLabel": "Mar 2023 · Liquidity",
+    "themeAccent": "#f59e0b",
+    "lang": "en",
+    "file": "/scenarios/svb_48h_run_en.worldline.json",
+    "hasRealityTimeline": true
+  },
+  {
+    "id": "nvidia_11_days",
+    "name": "黄仁勋听证会到底会怎么发展",
+    "subtitle": "请辞、11天返聘与国会听证交织，关键人物风险与华尔街博弈推演",
+    "eraLabel": "2026.11 · 真实事件",
+    "themeAccent": "#f5f5f5",
+    "lang": "zh",
+    "file": "/scenarios/nvidia_11_days.worldline.json",
+    "hasRealityTimeline": true
+  },
+  {
+    "id": "openai_5_days",
+    "name": "OpenAI五日逼宫与CEO去留",
+    "subtitle": "董事会罢免奥特曼后，770名员工联署与微软算力介入的治理反转",
+    "eraLabel": "2023.11 · 历史盲测",
+    "themeAccent": "#f5f5f5",
+    "lang": "zh",
+    "file": "/scenarios/openai_5_days.worldline.json",
+    "hasRealityTimeline": true
+  },
+  {
+    "id": "svb_48h_run",
+    "name": "硅谷银行48小时能否撑住挤兑",
+    "subtitle": "420亿美元单日提款逼近现金底线，创投恐慌与央行兜底赛跑",
+    "eraLabel": "2023.03 · 金融盲测",
+    "themeAccent": "#f5f5f5",
+    "lang": "zh",
+    "file": "/scenarios/svb_48h_run.worldline.json",
+    "hasRealityTimeline": true
+  },
+  {
+    "id": "zombie_day_zero",
+    "name": "丧尸零号日孤城能否守住防线",
+    "subtitle": "病原体泄露后检疫防线、零号样本与焦土协议的生死竞速",
+    "eraLabel": "第 0 日 · 危机推演",
+    "themeAccent": "#f5f5f5",
+    "lang": "zh",
+    "file": "/scenarios/zombie_day_zero.worldline.json",
+    "hasRealityTimeline": false
+  },
+  {
+    "id": "three_body_deterrence",
+    "name": "三体威慑纪元执剑人会按开关吗",
+    "subtitle": "智子监控、水滴压境与黑暗森林广播之间的威慑博弈",
+    "eraLabel": "威慑纪元 · 科幻博弈",
+    "themeAccent": "#f5f5f5",
+    "lang": "zh",
+    "file": "/scenarios/three_body_deterrence.worldline.json",
+    "hasRealityTimeline": false
+  }
+]

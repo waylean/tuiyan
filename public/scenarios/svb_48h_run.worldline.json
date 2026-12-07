@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "svb_48h_run",
+    "name": "硅谷银行48小时能否撑住挤兑",
+    "subtitle": "420亿美元单日提款逼近现金底线，创投恐慌与央行兜底赛跑",
+    "eraLabel": "2023.03.08 起 · 金融挤兑盲测案例",
+    "startYear": 2023,
+    "startMonth": 3,
+    "startDay": 8,
+    "meterStepDays": 1,
+    "stageType": "metro",
+    "themeAccent": "#f59e0b",
+    "surfaceLabel": "银行流动性与储户网络",
+    "shadowLabel": "挤兑潮与债券浮亏",
+    "introRevealLines": [
+      "2023年3月8日，硅谷银行（SVB）宣布亏损 18 亿美元抛售美债组合，并紧急发起 22.5 亿美元股权融资以填补流动性缺口。",
+      "次日股价单日暴跌 60%，创投机构在私密社群密集建议被投初创企业立即撤出存款，社交网络放大了史无前例的“数字银行挤兑”。",
+      "截至 3 月 9 日晚间（盲测截断日），SVB 能否撑过周末等来白衣骑士收购，还是在 48 小时内资金枯竭遭 FDIC 强制接管？"
+    ],
+    "hookHeadline": "只给 2023.03.08–09 的挤兑前夜信息，模型能否盲测出 FDIC 闪电解管？",
+    "quickFacts": [
+      {
+        "tag": "03.08 浮亏爆雷",
+        "title": "抛售美债巨亏 18 亿",
+        "detail": "美联储加息击穿长债资产，紧急定增融资遇冷"
+      },
+      {
+        "tag": "03.09 盲测截断点",
+        "title": "股价暴跌与社群预警",
+        "detail": "头部 VC 私下提醒撤资，单日提款请求急剧放大",
+        "highlight": true
+      },
+      {
+        "tag": "03.10 真实终局",
+        "title": "盲测检验目标",
+        "detail": "严格屏蔽 3.10 接管与 3.12 兜底信息，检验预测力"
+      }
+    ],
+    "narratorStyle": "华尔街流动性危机与银行风控战报风格，聚焦久期错配、非投保存款比例、创投社群羊群效应与央行兜底",
+    "seed": 20230308
+  },
+  "visual": {
+    "terrainPreset": "strategic_grid",
+    "surfaceSwarm": "traffic",
+    "shadowSwarm": "probes",
+    "clashFx": "orbital_strike",
+    "corruptFx": "window_corrupt",
+    "shadowHeatColor": "#f43f5e"
+  },
+  "balance": {
+    "leftLabel": "流动性自救与大行收购",
+    "rightLabel": "数字挤兑与监管接管",
+    "leftColor": "#38bdf8",
+    "rightColor": "#f43f5e",
+    "ratioExpr": "clamp((liquidity_collapse * 0.5 + contagion_fear * 0.32) - (bailout_deal * 0.42), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "svb_mgmt",
+      "name": "SVB 管理层与承销投行",
+      "shortName": "SVB 自救派",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "试图通过紧急增发股权、安抚创投客户电话会与寻求大型商业银行周末并购来止血。",
+      "initialPower": 38,
+      "aggressiveness": 0.48
+    },
+    {
+      "id": "fed_fdic",
+      "name": "FDIC 与美联储金融稳定组",
+      "shortName": "美联储/FDIC",
+      "color": "#10b981",
+      "isHidden": false,
+      "description": "评估区域银行系统性传染风险，权衡强制接管、存款兜底工具与道德风险。",
+      "initialPower": 52,
+      "aggressiveness": 0.56
+    },
+    {
+      "id": "vc_depositors",
+      "name": "创投社群与未投保企业储户",
+      "shortName": "创投挤兑潮",
+      "color": "#f43f5e",
+      "isHidden": true,
+      "description": "超 90% 存款高于 FDIC 25 万美元保险上限，在创投群共振下通过手机银行瞬间发起百亿级挤兑。",
+      "initialPower": 64,
+      "aggressiveness": 0.9
+    },
+    {
+      "id": "bank_shorts",
+      "name": "区域银行做空基金与信用评级",
+      "shortName": "空头/评级",
+      "color": "#f59e0b",
+      "isHidden": true,
+      "description": "紧盯长债浮亏与资本充足率，连环下调信用评级并做空整条美国区域银行板块。",
+      "initialPower": 56,
+      "aggressiveness": 0.84
+    }
+  ],
+  "nodes": [
+    {
+      "id": "svb_hq",
+      "name": "圣克拉拉 SVB 总部",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.25,
+      "y": 0.44,
+      "populationK": 85,
+      "initialFactionId": "svb_mgmt",
+      "initialOrder": 48,
+      "initialShadow": 66,
+      "initialPanic": 62
+    },
+    {
+      "id": "vc_chats",
+      "name": "硅谷创投社群与群聊网",
+      "kind": "residential",
+      "landmark": "housing",
+      "x": 0.2,
+      "y": 0.72,
+      "populationK": 340,
+      "initialFactionId": "vc_depositors",
+      "initialOrder": 36,
+      "initialShadow": 78,
+      "initialPanic": 74
+    },
+    {
+      "id": "startup_treasury",
+      "name": "初创企业现金与工资账户",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.46,
+      "y": 0.68,
+      "populationK": 410,
+      "initialFactionId": "vc_depositors",
+      "initialOrder": 42,
+      "initialShadow": 72,
+      "initialPanic": 68
+    },
+    {
+      "id": "bond_desk",
+      "name": "长久期美债与 MBS 资产池",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.44,
+      "y": 0.26,
+      "populationK": 120,
+      "initialFactionId": "bank_shorts",
+      "initialOrder": 40,
+      "initialShadow": 70,
+      "initialPanic": 52
+    },
+    {
+      "id": "ny_banks",
+      "name": "华尔街大型银行与评级机构",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.74,
+      "y": 0.36,
+      "populationK": 520,
+      "initialFactionId": "bank_shorts",
+      "initialOrder": 62,
+      "initialShadow": 58,
+      "initialPanic": 46
+    },
+    {
+      "id": "fdic_dc",
+      "name": "华盛顿 FDIC 与财政部应急室",
+      "kind": "military",
+      "landmark": "police_hq",
+      "x": 0.76,
+      "y": 0.16,
+      "populationK": 150,
+      "initialFactionId": "fed_fdic",
+      "initialOrder": 88,
+      "initialShadow": 44,
+      "initialPanic": 30
+    },
+    {
+      "id": "regional_banks",
+      "name": "全美区域银行体系",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.76,
+      "y": 0.72,
+      "populationK": 600,
+      "initialFactionId": "svb_mgmt",
+      "initialOrder": 58,
+      "initialShadow": 56,
+      "initialPanic": 48
+    },
+    {
+      "id": "usdc_stablecoin",
+      "name": "链上稳定币储备通道",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.56,
+      "y": 0.84,
+      "populationK": 190,
+      "initialFactionId": "vc_depositors",
+      "initialOrder": 50,
+      "initialShadow": 62,
+      "initialPanic": 54
+    }
+  ],
+  "edges": [
+    {
+      "from": "svb_hq",
+      "to": "vc_chats",
+      "kind": "comms"
+    },
+    {
+      "from": "svb_hq",
+      "to": "startup_treasury",
+      "kind": "transit"
+    },
+    {
+      "from": "svb_hq",
+      "to": "bond_desk",
+      "kind": "comms"
+    },
+    {
+      "from": "vc_chats",
+      "to": "startup_treasury",
+      "kind": "highway"
+    },
+    {
+      "from": "startup_treasury",
+      "to": "usdc_stablecoin",
+      "kind": "comms"
+    },
+    {
+      "from": "bond_desk",
+      "to": "ny_banks",
+      "kind": "comms"
+    },
+    {
+      "from": "bond_desk",
+      "to": "fdic_dc",
+      "kind": "comms"
+    },
+    {
+      "from": "ny_banks",
+      "to": "fdic_dc",
+      "kind": "transit"
+    },
+    {
+      "from": "ny_banks",
+      "to": "regional_banks",
+      "kind": "highway"
+    },
+    {
+      "from": "regional_banks",
+      "to": "usdc_stablecoin",
+      "kind": "sea"
+    }
+  ],
+  "relics": [
+    {
+      "id": "mobile_wire",
+      "name": "420亿单日线上提款闸口",
+      "shortCode": "挤兑",
+      "color": "#f43f5e",
+      "description": "数字银行与创投社群共振引发的瞬时电汇撤资洪峰，远超传统银行现金备付极限。",
+      "initialFactionId": "vc_depositors",
+      "initialHolderName": "恐慌企业储户",
+      "initialNodeId": "startup_treasury",
+      "powerBonus": 25,
+      "sideEffectMeterId": "liquidity_collapse",
+      "sideEffectPerWeek": 0.9
+    },
+    {
+      "id": "emergency_raise",
+      "name": "22.5亿美元紧急定增包",
+      "shortCode": "融资",
+      "color": "#38bdf8",
+      "description": "SVB 试图在公开市场紧急筹集的新增核心资本，一旦认购失败即彻底丧失市场信任。",
+      "initialFactionId": "svb_mgmt",
+      "initialHolderName": "SVB 承销团队",
+      "initialNodeId": "svb_hq",
+      "powerBonus": 18,
+      "sideEffectMeterId": "bailout_deal",
+      "sideEffectPerWeek": 1
+    },
+    {
+      "id": "fdic_hammer",
+      "name": "FDIC 强制接管与 BTFP 工具",
+      "shortCode": "接管",
+      "color": "#10b981",
+      "description": "监管机构随时可启动的银行关闭接管权，以及美联储面向全美银行的紧急流动性票据工具。",
+      "initialFactionId": "fed_fdic",
+      "initialHolderName": "FDIC 应急专班",
+      "initialNodeId": "fdic_dc",
+      "powerBonus": 22,
+      "sideEffectMeterId": "bailout_deal",
+      "sideEffectPerWeek": 0.9
+    }
+  ],
+  "meters": [
+    {
+      "id": "liquidity_collapse",
+      "name": "流动性击穿与接管压强",
+      "icon": "flame",
+      "description": "提款洪峰击穿现金与可抵押债券备付、迫使加州监管与 FDIC 强制接管的进度。",
+      "color": "#f43f5e",
+      "initial": 34,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(liquidity_collapse + (power_vc_depositors * 0.17) + (avg_panic * 0.10) + (relics_vc_depositors * 3.5) - (power_svb_mgmt * 0.15), 0, 100)",
+      "warningThreshold": 70
+    },
+    {
+      "id": "bailout_deal",
+      "name": "白衣骑士成功自救度",
+      "icon": "shield",
+      "description": "紧急定增完成或大型华尔街银行在监管接管前完成市场化收购止血的进度。",
+      "color": "#38bdf8",
+      "initial": 26,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(bailout_deal + (power_svb_mgmt * 0.36) + (power_fed_fdic * 0.28) - (power_vc_depositors * 0.08), 0, 100)"
+    },
+    {
+      "id": "contagion_fear",
+      "name": "全美区域银行传染度",
+      "icon": "zap",
+      "description": "挤兑情绪向同类区域银行与链上稳定币储备外溢、酿成系统性金融危机的进度。",
+      "color": "#f59e0b",
+      "initial": 30,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(contagion_fear + (power_bank_shorts * 0.35) + (avg_shadow * 0.20) - (power_fed_fdic * 0.08), 0, 100)",
+      "warningThreshold": 72
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "vc_withdraw_alert",
+      "title": "顶级创投群发紧急撤资建议",
+      "tag": "羊群挤兑",
+      "description": "多家头部风投向旗下数百家创业公司发出紧急通知，建议先撤出资金规避风险。",
+      "butterflyPreview": "流动性击穿压强 +24%，全网恐慌情绪瞬间拉满。",
+      "effects": {
+        "meterDelta": {
+          "liquidity_collapse": 24,
+          "contagion_fear": 14
+        },
+        "factionPowerDelta": {
+          "vc_depositors": 14,
+          "svb_mgmt": -10
+        },
+        "targetNodeId": "vc_chats"
+      }
+    },
+    {
+      "id": "moodys_downgrade",
+      "title": "评级机构下调评级且定增流产",
+      "tag": "信用冻结",
+      "description": "穆迪下调信用评级引发股权认购撤单，SVB 公开市场融资通道彻底关闭。",
+      "butterflyPreview": "流动性击穿压强 +20%，市场化自救度骤降 -16%。",
+      "effects": {
+        "meterDelta": {
+          "liquidity_collapse": 20,
+          "bailout_deal": -16
+        },
+        "factionPowerDelta": {
+          "bank_shorts": 10,
+          "svb_mgmt": -12
+        },
+        "targetNodeId": "ny_banks"
+      }
+    },
+    {
+      "id": "fed_btfp_early",
+      "title": "美联储提前放出百亿流动性窗口",
+      "tag": "央行驰援",
+      "description": "监管层提前宣布按面值抵押国债提供紧急流动性支持，试图把挤兑扼杀在摇篮中。",
+      "butterflyPreview": "系统性传染度 -22%，自救稳盘度 +18%。",
+      "effects": {
+        "meterDelta": {
+          "contagion_fear": -22,
+          "bailout_deal": 18,
+          "liquidity_collapse": -12
+        },
+        "factionPowerDelta": {
+          "fed_fdic": 14,
+          "vc_depositors": -10
+        },
+        "targetNodeId": "fdic_dc"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "svb_wire",
+      "conditionExpr": "liquidity_collapse >= 65",
+      "headline": "紧急快讯：SVB 线上电汇系统出现大额提款拥堵，单日资金流出逼近现金备付极限！",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "fdic_takeover",
+      "title": "流动性枯竭 · FDIC 闪电解管并关闭银行",
+      "tone": "cataclysm",
+      "badge": "监管接管线",
+      "conditionExpr": "liquidity_collapse >= 100",
+      "epilogue": "数字挤兑在 48 小时内抽干全部现金备付，定增流产且无大行愿接盘，监管机构迅速关闭 SVB 并由 FDIC 强制接管。"
+    },
+    {
+      "id": "white_knight_save",
+      "title": "白衣骑士成功并购 · 挤兑惊险止血",
+      "tone": "utopia",
+      "badge": "市场自救线",
+      "conditionExpr": "bailout_deal >= 100",
+      "epilogue": "在流动性彻底枯竭前，大型商业银行完成折价并购并注资稳住创投储户信心，避免了银行破产接管。"
+    },
+    {
+      "id": "systemic_contagion",
+      "title": "区域银行多米诺骨牌 · 流动性危机外溢",
+      "tone": "dystopia",
+      "badge": "系统传染线",
+      "conditionExpr": "contagion_fear >= 100",
+      "epilogue": "恐慌迅速蔓延至多家区域银行与稳定币脱锚，迫使华尔街与央行紧急启动跨周末全面救市机制。"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "vc_panic_cascade",
+      "fromActor": "硅谷头部创投群",
+      "fromFactionId": "vc_depositors",
+      "toActor": "初创企业现金账户",
+      "toFactionId": "svb_mgmt",
+      "kind": "leverage",
+      "label": "信任脆弱维系",
+      "description": "SVB 深耕硅谷四十年，原本与创投圈深度绑定，但“先撤者生、后撤者死”的博弈结构极其脆弱。",
+      "flipConditionExpr": "liquidity_collapse >= 68",
+      "flippedKind": "rival",
+      "flippedLabel": "社群踩踏式撤资",
+      "flipHeadline": "硅谷创投群集体转向“先撤为敬”，数百家初创企业同时登录网银触发史无前例的数字踩踏！",
+      "flipEffects": {
+        "meterDelta": {
+          "liquidity_collapse": 10,
+          "contagion_fear": 10
+        },
+        "factionPowerDelta": {
+          "vc_depositors": 8,
+          "svb_mgmt": -6
+        },
+        "targetNodeId": "startup_treasury"
+      }
+    },
+    {
+      "id": "fed_moral_hazard_switch",
+      "fromActor": "美联储与 FDIC 金融稳定组",
+      "fromFactionId": "fed_fdic",
+      "toActor": "SVB 应急流动性窗口",
+      "toFactionId": "svb_mgmt",
+      "kind": "rival",
+      "label": "道德风险审慎观望",
+      "description": "在传染风险尚未失控前，监管层坚持先观察市场化融资与大行收购，避免轻易承诺兜底。",
+      "flipConditionExpr": "contagion_fear >= 58",
+      "flippedKind": "ally",
+      "flippedLabel": "系统性兜底紧急接管",
+      "flipHeadline": "恐慌外溢至全美区域银行板块，美联储与 FDIC 紧急启动跨周末存款兜底与强制接管！",
+      "flipEffects": {
+        "meterDelta": {
+          "bailout_deal": 18,
+          "liquidity_collapse": -8,
+          "contagion_fear": 4
+        },
+        "factionPowerDelta": {
+          "fed_fdic": 10,
+          "bank_shorts": -8
+        },
+        "targetNodeId": "svb_hq"
+      }
+    }
+  ],
+  "realityTimeline": [
+    {
+      "day": 1,
+      "dateLabel": "2023年3月8日",
+      "title": "抛售美债亏损 18 亿并宣布紧急定增",
+      "summary": "SVB 宣布出售 210 亿美元债券组合并录得 18 亿美元亏损，同时启动 22.5 亿美元股权融资。",
+      "status": "occurred",
+      "sourceNote": "SVB 8-K 公告",
+      "realityMetrics": {
+        "liquidity_collapse": 40,
+        "bailout_deal": 28,
+        "contagion_fear": 26
+      }
+    },
+    {
+      "day": 2,
+      "dateLabel": "2023年3月9日（盲测截止）",
+      "title": "股价单日暴跌 60%，创投社群预警扩散",
+      "summary": "多家头部风投开始提示组合公司分散存款风险，单日提款指令急剧攀升至 420 亿美元量级。",
+      "status": "occurred",
+      "sourceNote": "WSJ / CNBC",
+      "realityMetrics": {
+        "liquidity_collapse": 56,
+        "bailout_deal": 26,
+        "contagion_fear": 48
+      }
+    },
+    {
+      "day": 3,
+      "dateLabel": "2023年3月10日（盲测目标日）",
+      "title": "真实结局：监管关闭 SVB，FDIC 正式接管",
+      "summary": "因流动性彻底枯竭且融资与收购流产，加州金融保护局关闭 SVB 并指定 FDIC 接管。",
+      "status": "occurred",
+      "sourceNote": "FDIC 官方公告",
+      "realityMetrics": {
+        "liquidity_collapse": 100,
+        "bailout_deal": 0,
+        "contagion_fear": 82
+      }
+    }
+  ],
+  "ledger": {
+    "title": "SVB 现金流与未投保存款守恒账本",
+    "summary": "用真实美元存量逐日核算 48 小时断崖挤兑：3月9日单日 420 亿提款洪峰将现金从 600 亿打穿至约 180 亿，3月10日队列击穿 0 亿美元即触发物理流动性红线。",
+    "stocks": [
+      {
+        "id": "cash_reserves",
+        "name": "即时可用现金",
+        "unit": "亿美元",
+        "initial": 600,
+        "min": 0,
+        "max": 1800,
+        "dailyDeltaExpr": "-(day <= 2 ? (12 + liquidity_collapse * 0.15) : (178 + liquidity_collapse * 0.95 - bailout_deal * 0.85 + seed_noise * 18))",
+        "formulaNote": "Day 2 叠加 420 亿断崖挤兑冲击，Day 3 起随电汇排队压强高速耗竭剩余备付现金",
+        "threshold": 40,
+        "thresholdDirection": "below",
+        "color": "#ff3b30"
+      },
+      {
+        "id": "uninsured_deposits",
+        "name": "未投保大额存款",
+        "unit": "亿美元",
+        "initial": 1650,
+        "min": 0,
+        "max": 1800,
+        "dailyDeltaExpr": "-(day <= 2 ? (25 + liquidity_collapse * 0.4) : (180 + liquidity_collapse * 1.4 - bailout_deal * 0.7 + seed_noise * 24))",
+        "formulaNote": "未投保初创企业存款随创投社群恐慌发起集中电汇撤资",
+        "threshold": 400,
+        "thresholdDirection": "below",
+        "color": "#eab308"
+      },
+      {
+        "id": "bond_mtm_loss",
+        "name": "长债浮亏坐实额",
+        "unit": "亿美元",
+        "initial": 18,
+        "min": 0,
+        "max": 220,
+        "dailyDeltaExpr": "max(0, (liquidity_collapse - bailout_deal) * 0.85 + seed_noise * 4)",
+        "formulaNote": "被迫折价抛售 HTM 长债导致的每日新增实亏",
+        "threshold": 150,
+        "thresholdDirection": "above",
+        "color": "#f59e0b"
+      }
+    ],
+    "derived": [
+      {
+        "id": "cash_coverage_pct",
+        "name": "现金覆盖率",
+        "unit": "%",
+        "expr": "round((cash_reserves / max(1, uninsured_deposits)) * 100)",
+        "formulaNote": "可用现金 ÷ 剩余未投保存款 × 100%"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "svb_day2_run_cliff",
+        "label": "3月9日 420亿断崖提款洪峰",
+        "conditionExpr": "day >= 2",
+        "once": true,
+        "headline": "创投社群集中预警引发 420 亿美元单日线上挤兑，可用现金从 600 亿骤降至约 180 亿！",
+        "effects": {
+          "stockDelta": { "cash_reserves": -402, "uninsured_deposits": -380 },
+          "meterDelta": { "liquidity_collapse": 6, "contagion_fear": 10 }
+        }
+      },
+      {
+        "id": "svb_cash_breach",
+        "label": "现金储备跌破 40 亿硬底线",
+        "conditionExpr": "cash_reserves <= 40",
+        "once": true,
+        "headline": "可用现金跌破 40 亿美元硬底线，电汇清算通道面临随时熔断与 FDIC 强制接管！",
+        "effects": {
+          "meterDelta": { "liquidity_collapse": 8 }
+        }
+      }
+    ]
+  },
+  "nodeKindLabels": {
+    "hq": { "label": "银行管理中枢", "tip": "负责流动性调度、紧急融资与大行并购谈判的核心总部。" },
+    "hub": { "label": "资金清算与市场枢纽", "tip": "电汇提款与二级市场定价交汇点，挤兑恐慌在此迅速放大。" },
+    "residential": { "label": "创投社群与储户网", "tip": "高浓度未投保初创企业储户与风投群聊网络，极易形成羊群踩踏。" },
+    "industrial": { "label": "资产负债与债券池", "tip": "长期国债与抵押资产所在节点，利率冲击下决定浮亏与抵押能力。" },
+    "secret": { "label": "承销定增与空头前哨", "tip": "机构承销、信用评级与做空资金博弈的高敏感节点。" },
+    "military": { "label": "金融监管与央行支点", "tip": "FDIC 接管权限与美联储流动性工具构成的制度硬约束支点。" }
+  }
+}

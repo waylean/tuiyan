@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "2.0",
+  "meta": {
+    "id": "openai_5_days_en",
+    "name": "OpenAI's 5-Day Boardroom Coup (Nov 2023)",
+    "subtitle": "After the surprise firing of Sam Altman, 95% staff revolt and Microsoft compute leverage collide with the nonprofit board",
+    "eraLabel": "Nov 17, 2023 · Governance Case",
+    "startYear": 2023,
+    "startMonth": 11,
+    "startDay": 17,
+    "meterStepDays": 1,
+    "stageType": "metro",
+    "themeAccent": "#38bdf8",
+    "surfaceLabel": "Staff Coalition & Compute Backing",
+    "shadowLabel": "Board Holdout & Talent Exodus",
+    "introRevealLines": [
+      "On Nov 17, 2023, OpenAI's nonprofit board abruptly fired CEO Sam Altman without warning Microsoft or key investors.",
+      "Within 48 hours, Microsoft offered Altman a new AI division while over 700 OpenAI employees signed an open letter threatening to resign en masse.",
+      "Run counterfactuals on the 5-day crisis: could the board have held out if Microsoft stayed neutral or staff signatures stalled?"
+    ],
+    "hookHeadline": "With 95% of staff threatening to walk and Microsoft holding the GPUs, could OpenAI's board hold?",
+    "quickFacts": [
+      {
+        "tag": "Nov 17 Coup",
+        "title": "Board Fires Sam Altman",
+        "detail": "Surprise announcement catches Microsoft, VCs, and researchers off guard"
+      },
+      {
+        "tag": "Nov 19 Cutoff",
+        "title": "Microsoft Offer & Staff Letter",
+        "detail": "Hundreds of researchers sign resignation threat unless board steps down",
+        "highlight": true
+      },
+      {
+        "tag": "Retrospective Check",
+        "title": "Governance Counterfactual",
+        "detail": "Test how compute leverage and staff unity drove the Nov 22 reinstatement"
+      }
+    ],
+    "narratorStyle": "Silicon Valley boardroom crisis wire focused on nonprofit governance, GPU compute leverage, and talent coalitions",
+    "seed": 20231117
+  },
+  "visual": {
+    "terrainPreset": "strategic_grid",
+    "surfaceSwarm": "traffic",
+    "shadowSwarm": "probes",
+    "clashFx": "orbital_strike",
+    "corruptFx": "window_corrupt",
+    "shadowHeatColor": "#f43f5e"
+  },
+  "balance": {
+    "leftLabel": "Altman Return & Board Overhaul",
+    "rightLabel": "Board Holdout & Talent Split",
+    "leftColor": "#22c55e",
+    "rightColor": "#f43f5e",
+    "ratioExpr": "clamp((board_holdout * 0.45 + msft_absorb * 0.35) - (altman_return * 0.48), 0, 100)"
+  },
+  "factions": [
+    {
+      "id": "staff_coalition",
+      "name": "OpenAI Staff & Executive Coalition",
+      "shortName": "Staff Revolt",
+      "color": "#22c55e",
+      "isHidden": false,
+      "description": "Over 700 researchers and engineers mobilizing an unprecedented open letter tying their employment to Altman's reinstatement.",
+      "initialPower": 64,
+      "aggressiveness": 0.78
+    },
+    {
+      "id": "msft_investors",
+      "name": "Microsoft & Institutional Investors",
+      "shortName": "Microsoft/VCs",
+      "color": "#38bdf8",
+      "isHidden": false,
+      "description": "Controls Azure GPU compute clusters and $13B strategic investment, giving employees a credible guaranteed landing spot.",
+      "initialPower": 62,
+      "aggressiveness": 0.72
+    },
+    {
+      "id": "nonprofit_board",
+      "name": "Nonprofit Board & Safety Holdouts",
+      "shortName": "Board Holdouts",
+      "color": "#f43f5e",
+      "isHidden": true,
+      "description": "Holds formal legal charter power over OpenAI's nonprofit parent and initially appoints Emmett Shear as interim CEO.",
+      "initialPower": 44,
+      "aggressiveness": 0.68
+    },
+    {
+      "id": "rival_labs",
+      "name": "Rival AI Labs & Enterprise Churn",
+      "shortName": "Rival Labs",
+      "color": "#f59e0b",
+      "isHidden": true,
+      "description": "Competing labs aggressively recruiting disaffected researchers and pitching nervous API customers.",
+      "initialPower": 42,
+      "aggressiveness": 0.76
+    }
+  ],
+  "nodes": [
+    {
+      "id": "openai_hq",
+      "name": "Mission St. OpenAI HQ",
+      "kind": "hq",
+      "landmark": "megatower",
+      "x": 0.26,
+      "y": 0.42,
+      "populationK": 770,
+      "initialFactionId": "staff_coalition",
+      "initialOrder": 56,
+      "initialShadow": 58,
+      "initialPanic": 62
+    },
+    {
+      "id": "boardroom",
+      "name": "Nonprofit Charter Boardroom",
+      "kind": "military",
+      "landmark": "police_hq",
+      "x": 0.5,
+      "y": 0.2,
+      "populationK": 80,
+      "initialFactionId": "nonprofit_board",
+      "initialOrder": 52,
+      "initialShadow": 64,
+      "initialPanic": 54
+    },
+    {
+      "id": "azure_compute",
+      "name": "Microsoft Redmond & Azure GPUs",
+      "kind": "industrial",
+      "landmark": "port",
+      "x": 0.76,
+      "y": 0.34,
+      "populationK": 520,
+      "initialFactionId": "msft_investors",
+      "initialOrder": 82,
+      "initialShadow": 32,
+      "initialPanic": 28
+    },
+    {
+      "id": "research_floor",
+      "name": "Core Frontier Research Floor",
+      "kind": "residential",
+      "landmark": "housing",
+      "x": 0.3,
+      "y": 0.74,
+      "populationK": 480,
+      "initialFactionId": "staff_coalition",
+      "initialOrder": 54,
+      "initialShadow": 52,
+      "initialPanic": 60
+    },
+    {
+      "id": "vc_sand_hill",
+      "name": "Sand Hill Road & Tender Offer",
+      "kind": "hub",
+      "landmark": "skyline",
+      "x": 0.58,
+      "y": 0.66,
+      "populationK": 340,
+      "initialFactionId": "msft_investors",
+      "initialOrder": 60,
+      "initialShadow": 50,
+      "initialPanic": 56
+    },
+    {
+      "id": "rival_poachers",
+      "name": "Rival Labs & API Customers",
+      "kind": "secret",
+      "landmark": "secret_lab",
+      "x": 0.8,
+      "y": 0.72,
+      "populationK": 390,
+      "initialFactionId": "rival_labs",
+      "initialOrder": 58,
+      "initialShadow": 56,
+      "initialPanic": 42
+    }
+  ],
+  "edges": [
+    { "from": "openai_hq", "to": "boardroom", "kind": "comms" },
+    { "from": "openai_hq", "to": "research_floor", "kind": "highway" },
+    { "from": "openai_hq", "to": "vc_sand_hill", "kind": "comms" },
+    { "from": "boardroom", "to": "azure_compute", "kind": "comms" },
+    { "from": "azure_compute", "to": "vc_sand_hill", "kind": "transit" },
+    { "from": "azure_compute", "to": "rival_poachers", "kind": "comms" },
+    { "from": "research_floor", "to": "vc_sand_hill", "kind": "highway" },
+    { "from": "vc_sand_hill", "to": "rival_poachers", "kind": "sea" }
+  ],
+  "relics": [
+    {
+      "id": "open_letter",
+      "name": "95% Staff Resignation Open Letter",
+      "shortCode": "STAFF",
+      "color": "#22c55e",
+      "description": "Over 700 employees pledging to follow Altman to Microsoft unless the board resigns.",
+      "initialFactionId": "staff_coalition",
+      "initialHolderName": "Research Leadership",
+      "initialNodeId": "research_floor",
+      "powerBonus": 24,
+      "sideEffectMeterId": "altman_return",
+      "sideEffectPerWeek": 1.1
+    },
+    {
+      "id": "azure_key",
+      "name": "Microsoft Compute & Offer Guarantee",
+      "shortCode": "AZURE",
+      "color": "#38bdf8",
+      "description": "Satya Nadella's promise to match compensation and GPU clusters for all departing OpenAI staff.",
+      "initialFactionId": "msft_investors",
+      "initialHolderName": "Microsoft Exec Desk",
+      "initialNodeId": "azure_compute",
+      "powerBonus": 22,
+      "sideEffectMeterId": "altman_return",
+      "sideEffectPerWeek": 0.8
+    },
+    {
+      "id": "charter_control",
+      "name": "Nonprofit Governance Charter",
+      "shortCode": "BOARD",
+      "color": "#f43f5e",
+      "description": "Formal legal authority over the OpenAI board seat roster and interim CEO appointment.",
+      "initialFactionId": "nonprofit_board",
+      "initialHolderName": "Incumbent Board",
+      "initialNodeId": "boardroom",
+      "powerBonus": 18,
+      "sideEffectMeterId": "board_holdout",
+      "sideEffectPerWeek": 0.7
+    }
+  ],
+  "meters": [
+    {
+      "id": "altman_return",
+      "name": "Altman Reinstatement Momentum",
+      "icon": "crown",
+      "description": "Staff unity and Microsoft leverage force a new board agreement bringing Sam Altman back as CEO.",
+      "color": "#22c55e",
+      "initial": 36,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(altman_return + (power_staff_coalition * 0.14) + (power_msft_investors * 0.09) - (power_nonprofit_board * 0.08), 0, 100)"
+    },
+    {
+      "id": "msft_absorb",
+      "name": "Microsoft Acquihire Absorption",
+      "icon": "building",
+      "description": "Board refuses to yield; Altman and most of the research staff formally migrate into Microsoft's new AI unit.",
+      "color": "#38bdf8",
+      "initial": 26,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(msft_absorb + (power_msft_investors * 0.17) + (power_nonprofit_board * 0.10) - (power_staff_coalition * 0.04), 0, 100)"
+    },
+    {
+      "id": "board_holdout",
+      "name": "Board Holdout & Talent Fracture",
+      "icon": "flame",
+      "description": "Negotiations collapse permanently, splintering OpenAI's research team across rival labs.",
+      "color": "#f43f5e",
+      "initial": 24,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "perWeekExpr": "clamp(board_holdout + (power_nonprofit_board * 0.17) + (power_rival_labs * 0.13) - (power_staff_coalition * 0.07), 0, 100)",
+      "warningThreshold": 70
+    }
+  ],
+  "fateDeck": [
+    {
+      "id": "msft_stays_neutral",
+      "title": "Microsoft Refuses to Offer Staff Landing",
+      "tag": "Counterfactual",
+      "description": "Without a guaranteed Redmond offer, employee resignation threats lose their immediate safety net.",
+      "butterflyPreview": "Board Holdout +24%, Altman Return -22%, Microsoft Power -14.",
+      "effects": {
+        "meterDelta": { "board_holdout": 24, "altman_return": -22, "msft_absorb": -16 },
+        "stockDelta": { "staff_signatures_pct": -28 },
+        "factionPowerDelta": { "nonprofit_board": 14, "msft_investors": -14 },
+        "targetNodeId": "azure_compute"
+      }
+    },
+    {
+      "id": "ilya_signs_letter",
+      "title": "Chief Scientist Regrets Vote & Signs Letter",
+      "tag": "Board Split",
+      "description": "A key board member publicly expresses deep regret and joins the employee petition, fracturing board unity.",
+      "butterflyPreview": "Altman Return +24%, Board Holdout -20%, Holdout Votes -1.",
+      "effects": {
+        "meterDelta": { "altman_return": 24, "board_holdout": -20 },
+        "stockDelta": { "board_holdout_votes": -1, "staff_signatures_pct": 12 },
+        "factionPowerDelta": { "staff_coalition": 12, "nonprofit_board": -14 },
+        "targetNodeId": "boardroom"
+      }
+    },
+    {
+      "id": "interim_ceo_ultimatum",
+      "title": "Interim CEO Threatens to Resign Without Evidence",
+      "tag": "Governance",
+      "description": "Emmett Shear demands documented proof of wrongdoing from the board or threatens to step down.",
+      "butterflyPreview": "Altman Return +18%, Board Holdout -14%.",
+      "effects": {
+        "meterDelta": { "altman_return": 18, "board_holdout": -14 },
+        "factionPowerDelta": { "nonprofit_board": -10, "msft_investors": 8 },
+        "targetNodeId": "openai_hq"
+      }
+    }
+  ],
+  "newsTemplates": [
+    {
+      "id": "letter_90pct",
+      "conditionExpr": "staff_signatures_pct >= 90",
+      "headline": "Over 90% of OpenAI staff have signed the resignation letter, leaving the board with an empty shell!",
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "altman_reinstated",
+      "title": "Altman Reinstated · New Board Formed",
+      "tone": "utopia",
+      "badge": "Reinstated",
+      "conditionExpr": "altman_return >= 100",
+      "epilogue": "Facing near-total staff revolt and compute lock-in, the incumbent board steps down and Sam Altman returns as CEO."
+    },
+    {
+      "id": "microsoft_division",
+      "title": "Full Staff Migration to Microsoft AI",
+      "tone": "dystopia",
+      "badge": "MSFT Absorb",
+      "conditionExpr": "msft_absorb >= 100",
+      "epilogue": "The nonprofit board holds its ground, prompting Altman and hundreds of researchers to launch a rival division inside Microsoft."
+    },
+    {
+      "id": "lab_splinter",
+      "title": "Permanent Governance Fracture & Talent Scatter",
+      "tone": "cataclysm",
+      "badge": "Splintered",
+      "conditionExpr": "board_holdout >= 100",
+      "epilogue": "Deadlocked talks shatter OpenAI's research cohesion as senior teams disperse across competing frontier labs."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ilya_board_pivot",
+      "fromActor": "Chief Scientist",
+      "fromFactionId": "nonprofit_board",
+      "toActor": "Staff Coalition",
+      "toFactionId": "staff_coalition",
+      "kind": "rival",
+      "label": "Initial Ouster Alignment",
+      "description": "Initially sided with the nonprofit board's safety concerns during the Friday ouster.",
+      "flipConditionExpr": "altman_return >= 60",
+      "flippedKind": "ally",
+      "flippedLabel": "Public Regret & Realignment",
+      "flipHeadline": "Chief Scientist publicly breaks with the ouster and signs the staff unity letter!",
+      "flipEffects": {
+        "meterDelta": { "altman_return": 16, "board_holdout": -14 },
+        "stockDelta": { "board_holdout_votes": -1 },
+        "factionPowerDelta": { "staff_coalition": 10, "nonprofit_board": -10 },
+        "targetNodeId": "boardroom"
+      }
+    }
+  ],
+  "realityTimeline": [
+    {
+      "day": 1,
+      "dateLabel": "Nov 17, 2023",
+      "title": "Board abruptly fires Sam Altman",
+      "summary": "Nonprofit board removes Altman as CEO; Greg Brockman quits hours later.",
+      "status": "occurred",
+      "sourceNote": "OpenAI Blog",
+      "realityMetrics": { "altman_return": 25, "msft_absorb": 20, "board_holdout": 55 }
+    },
+    {
+      "day": 3,
+      "dateLabel": "Nov 19, 2023 (Cutoff)",
+      "title": "Microsoft hires Altman; 700+ staff threaten mass exit",
+      "summary": "Nadella announces a new AI team as over 90% of OpenAI staff sign the resignation ultimatum.",
+      "status": "occurred",
+      "sourceNote": "WSJ / Bloomberg",
+      "realityMetrics": { "altman_return": 68, "msft_absorb": 44, "board_holdout": 28 }
+    },
+    {
+      "day": 5,
+      "dateLabel": "Nov 22, 2023 (Outcome)",
+      "title": "Sam Altman returns as CEO with restructured board",
+      "summary": "Bret Taylor and Larry Summers join a newly formed board as Altman returns.",
+      "status": "occurred",
+      "sourceNote": "OpenAI Announcement",
+      "realityMetrics": { "altman_return": 100, "msft_absorb": 10, "board_holdout": 0 }
+    }
+  ],
+  "ledger": {
+    "title": "OpenAI Talent & Board-Vote Conservation Ledger",
+    "summary": "Tracks staff resignation signatures and remaining board holdout votes via auditable daily AST step math.",
+    "stocks": [
+      {
+        "id": "staff_signatures_pct",
+        "name": "Staff Resignation Signatures",
+        "unit": "%",
+        "initial": 18,
+        "min": 0,
+        "max": 100,
+        "dailyDeltaExpr": "(8 + altman_return * 0.14 + msft_absorb * 0.06 - board_holdout * 0.08 + seed_noise * 2.5)",
+        "formulaNote": "Surges past 60%–90% once Microsoft guarantees compute and matching offers on Day 3",
+        "threshold": 60,
+        "thresholdDirection": "above",
+        "color": "#22c55e"
+      },
+      {
+        "id": "board_holdout_votes",
+        "name": "Board Holdout Votes",
+        "unit": "votes",
+        "initial": 4,
+        "min": 0,
+        "max": 4,
+        "dailyDeltaExpr": "-((altman_return >= 55 ? 0.55 : 0.12) + seed_noise * 0.08)",
+        "formulaNote": "Erodes as legal, investor, and employee pressure mounts on remaining directors",
+        "threshold": 2,
+        "thresholdDirection": "below",
+        "color": "#f43f5e"
+      },
+      {
+        "id": "compute_runway_pct",
+        "name": "Retained Compute & Talent Core",
+        "unit": "%",
+        "initial": 78,
+        "min": 0,
+        "max": 100,
+        "dailyDeltaExpr": "-(board_holdout * 0.14 + msft_absorb * 0.08 - altman_return * 0.08 + seed_noise * 1.4)",
+        "formulaNote": "Falls if stalemate drives researchers and enterprise workloads to rival clouds",
+        "threshold": 35,
+        "thresholdDirection": "below",
+        "color": "#38bdf8"
+      }
+    ],
+    "derived": [
+      {
+        "id": "coalition_leverage",
+        "name": "Staff-to-Board Leverage Index",
+        "unit": "pts",
+        "expr": "round(staff_signatures_pct - board_holdout_votes * 15)",
+        "formulaNote": "Staff Signatures (%) minus Board Holdout Votes × 15"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "openai_day3_msft_surge",
+        "label": "Nov 19 Microsoft Offer & Open-Letter Surge",
+        "conditionExpr": "day >= 3",
+        "once": true,
+        "headline": "Microsoft announces a matching AI division; staff signatures jump +42% in hours past the 60% tipping point!",
+        "effects": {
+          "stockDelta": { "staff_signatures_pct": 42, "board_holdout_votes": -1 },
+          "meterDelta": { "altman_return": 6, "msft_absorb": 10 }
+        }
+      },
+      {
+        "id": "board_quorum_lost",
+        "label": "Board Holdout Quorum Broken",
+        "conditionExpr": "board_holdout_votes <= 2",
+        "once": true,
+        "headline": "Holdout directors drop to 2 votes or fewer, opening the path to full board restructuring!",
+        "effects": { "meterDelta": { "altman_return": 8, "board_holdout": -8 } }
+      }
+    ]
+  },
+  "nodeKindLabels": {
+    "hq": { "label": "Executive HQ", "tip": "Core leadership and operational headquarters." },
+    "hub": { "label": "Investor & Tender Hub", "tip": "Venture backers and secondary tender pricing desk." },
+    "residential": { "label": "Research Engineering Floor", "tip": "Frontier researchers whose collective letter defines the lab's value." },
+    "industrial": { "label": "Cloud GPU Infrastructure", "tip": "Azure supercomputing clusters powering training and inference." },
+    "secret": { "label": "Competitive Poaching Front", "tip": "Rival AI labs recruiting talent and enterprise contracts." },
+    "military": { "label": "Nonprofit Charter Board", "tip": "Formal legal governance authority over OpenAI's charter." }
+  }
+}
