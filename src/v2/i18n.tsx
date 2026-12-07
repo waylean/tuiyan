@@ -4,10 +4,10 @@ export type Locale = 'zh' | 'en';
 
 const STORAGE_KEY = 'tuiyan_locale';
 
-let activeLocale: Locale = 'zh';
+let activeLocale: Locale = 'en';
 
 export function detectInitialLocale(): Locale {
-  if (typeof window === 'undefined') return 'zh';
+  if (typeof window === 'undefined') return 'en';
   try {
     const params = new URLSearchParams(window.location.search);
     const qp = params.get('lang')?.toLowerCase();
@@ -17,10 +17,13 @@ export function detectInitialLocale(): Locale {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'en' || saved === 'zh') return saved;
 
-    const navLang = (window.navigator.language || '').toLowerCase();
-    return navLang.startsWith('zh') ? 'zh' : 'en';
+    const navLangs = Array.isArray(window.navigator.languages) && window.navigator.languages.length > 0
+      ? window.navigator.languages
+      : [window.navigator.language || ''];
+    const primaryLang = (navLangs[0] || '').toLowerCase();
+    return primaryLang.startsWith('zh') ? 'zh' : 'en';
   } catch {
-    return 'zh';
+    return 'en';
   }
 }
 
